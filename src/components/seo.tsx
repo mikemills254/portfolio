@@ -11,16 +11,36 @@ interface SeoProps {
     image?: string;
     type?: 'website' | 'article' | 'profile';
     noindex?: boolean;
+    nofollow?: boolean;
+    robots?: string;
     children?: ReactNode;
 }
 
-export function Seo({ title, description, canonical, image = DEFAULT_IMAGE, type = 'website', noindex, children }: SeoProps) {
+export function Seo({
+    title,
+    description,
+    canonical,
+    image = DEFAULT_IMAGE,
+    type = 'website',
+    noindex,
+    nofollow,
+    robots,
+    children,
+}: SeoProps) {
+    const robotsContent = robots
+        ? robots
+        : noindex && nofollow
+        ? 'noindex, nofollow'
+        : noindex
+        ? 'noindex'
+        : undefined;
+
     return (
         <Helmet>
             <title>{title}</title>
             <meta name="description" content={description} />
             {canonical && <link rel="canonical" href={canonical} />}
-            {noindex && <meta name="robots" content="noindex" />}
+            {robotsContent && <meta name="robots" content={robotsContent} />}
 
             <meta property="og:type" content={type} />
             <meta property="og:site_name" content={SITE_NAME} />

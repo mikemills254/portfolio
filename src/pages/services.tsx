@@ -13,8 +13,8 @@ import {
     Zap,
     Network
 } from 'lucide-react';
-import Footer from '../components/ui/footer';
-import Navbar from '../components/ui/navbar';
+import { AgencyNavbar } from '../components/layout/agency-navbar';
+import { AgencyFooter } from '../components/layout/agency-footer';
 
 const DOT_GRID: CSSProperties = {
     backgroundImage: 'radial-gradient(circle, hsl(var(--primary) / 0.1) 1px, transparent 1px)',
@@ -208,8 +208,8 @@ export default function Services() {
     return (
         <>
             <Seo
-                title="Services | AI & RAG Engineering"
-                description="Project-based and retainer engagements for RAG pipelines, AI feature integration, and full-stack systems."
+                title="Services &amp; Capabilities | Mills — AI &amp; RAG Engineering Studio"
+                description="Project-based and retainer engineering engagements for production RAG pipelines, agentic workflows, and full-stack systems. Based in Nairobi, Kenya."
                 canonical="https://mills.co.ke/services"
             >
                 <script type="application/ld+json">
@@ -224,7 +224,7 @@ export default function Services() {
                 </script>
             </Seo>
             <main className="min-h-dvh w-full flex flex-col relative bg-background overflow-hidden">
-                <Navbar />
+                <AgencyNavbar />
                 <NetworkBackground />
                 <div className="absolute inset-0 pointer-events-none z-0" style={DOT_GRID} />
 
@@ -403,7 +403,7 @@ export default function Services() {
                     </section>
                 </div>
 
-                <Footer />
+                <AgencyFooter />
             </main>
         </>
     );

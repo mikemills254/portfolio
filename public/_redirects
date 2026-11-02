@@ -1,0 +1,9 @@
+# Permanent 301 Redirects for Legacy / Alternate URLs
+/case-studies/:slug  /work/:slug  301
+/case-study/:slug    /work/:slug  301
+/projects/:slug      /work/:slug  301
+/cv                  /cv-michael-mills.pdf  302
+/resume              /cv-michael-mills.pdf  302
+
+# SPA fallback
+/*  /index.html  200

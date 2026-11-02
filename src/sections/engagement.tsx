@@ -38,7 +38,7 @@ const models = [
 export default function Engagement() {
     return (
         <section
-            id="services"
+            id="engagement"
             className="relative overflow-hidden bg-dark py-28 text-dark-foreground md:py-36 border-b border-dark-border"
         >
             {/* Subtle ambient gradient & depth */}
@@ -55,7 +55,7 @@ export default function Engagement() {
                 <div className="flex items-center gap-3">
                     <span className="h-px w-8 bg-dark-foreground" />
                     <span className="font-mono text-xs uppercase tracking-[0.2em] text-dark-muted">
-                        How I Work With Teams
+                        How We Work With Clients
                     </span>
                 </div>
 

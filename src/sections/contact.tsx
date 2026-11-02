@@ -1,25 +1,26 @@
-import { ArrowRight, Calendar } from 'lucide-react'
+import { ArrowRight, Calendar, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const channels = [
     {
-        label: 'Direct Email',
-        value: 'mike@mills.co.ke',
+        label: 'Client Inquiries',
+        value: 'hello@mills.co.ke',
         caption: 'Response within 24 hours',
+        href: 'mailto:hello@mills.co.ke?subject=Agency%20Project%20Inquiry%20%E2%80%94%20Mills',
+    },
+    {
+        label: 'Strategy Session',
+        value: 'Book 30-min call',
+        caption: 'Architecture & scoping session',
+        href: 'mailto:hello@mills.co.ke?subject=Schedule%2030-min%20AI%20Strategy%20Call',
+    },
+    {
+        label: 'Direct Channel',
+        value: 'mike@mills.co.ke',
+        caption: 'Lead engineer direct',
         href: 'mailto:mike@mills.co.ke',
     },
-    {
-        label: 'Strategy Call',
-        value: 'Book 30-min session',
-        caption: 'Architecture & scoping',
-        href: 'mailto:mike@mills.co.ke?subject=Schedule%2030-min%20AI%20Strategy%20Call',
-    },
-    {
-        label: 'LinkedIn',
-        value: 'Mike Mills',
-        caption: 'Professional network',
-        href: 'https://linkedin.com',
-    },
-]
+];
 
 export default function Contact() {
     return (
@@ -28,43 +29,44 @@ export default function Contact() {
                 {/* Availability Badge */}
                 <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-xs text-muted-foreground">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>Currently booking for Q4 &amp; 2025 roadmaps</span>
+                    <span>Accepting client projects for Q3 / Q4</span>
                 </div>
 
                 <div className="flex items-center justify-center gap-3">
                     <span className="h-px w-8 bg-foreground" />
                     <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                        Let&apos;s build something that matters
+                        Let&apos;s Build Your System
                     </span>
                     <span className="h-px w-8 bg-foreground" />
                 </div>
 
                 <h2 className="mx-auto mt-8 max-w-3xl text-balance text-5xl font-medium leading-none tracking-tight md:text-7xl">
-                    Build something
+                    Engineering
                     <br />
-                    that matters.
+                    that delivers.
                 </h2>
 
                 <p className="mx-auto mt-8 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-                    I&apos;m selective about engagements — I work best with teams who have
-                    a real problem and the conviction to solve it properly. Reach out to
-                    discuss your AI or backend infrastructure needs.
+                    We partner with businesses in Nairobi and international teams who have
+                    real engineering requirements — whether you need a production RAG pipeline,
+                    agentic workflow automation, or a modern full-stack web application.
                 </p>
 
                 <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-                    <a
-                        href="mailto:mike@mills.co.ke?subject=Schedule%2030-min%20AI%20Strategy%20Call"
+                    <Link
+                        to="/contact"
                         className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                    >
+                        <Mail className="h-4 w-4" />
+                        Request a Proposal
+                        <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <a
+                        href="mailto:hello@mills.co.ke?subject=Schedule%2030-min%20AI%20Strategy%20Call"
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
                     >
                         <Calendar className="h-4 w-4" />
                         Book a Strategy Call
-                        <ArrowRight className="h-4 w-4" />
-                    </a>
-                    <a
-                        href="#work"
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-                    >
-                        Explore Selected Work
                     </a>
                 </div>
 
@@ -90,5 +92,5 @@ export default function Contact() {
                 </div>
             </div>
         </section>
-    )
+    );
 }

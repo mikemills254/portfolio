@@ -189,15 +189,56 @@ function PharmacyVisual({ className }: { className?: string }) {
     );
 }
 
+function DefaultVisual({ className, label }: { className?: string; label?: string }) {
+    return (
+        <VisualFrame className={className}>
+            <div className="flex items-center gap-3">
+                <div className="rounded-sm border border-border bg-card p-3 shadow-sm flex items-center gap-2">
+                    <Network className="w-5 h-5 text-primary" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{label || 'Architecture Spec'}</span>
+                </div>
+                <FlowConnector icon={CheckCircle2} />
+                <div className="rounded-sm bg-primary text-primary-foreground px-3.5 py-2.5 shadow-sm font-mono text-xs">
+                    Production Ready
+                </div>
+            </div>
+        </VisualFrame>
+    );
+}
+
+function FrontierVisual({ className }: { className?: string }) {
+    return <DefaultVisual className={className} label="Modular Containers" />;
+}
+
+function ArtwoodVisual({ className }: { className?: string }) {
+    return <DefaultVisual className={className} label="Custom Joinery & Timber" />;
+}
+
+function LondryVisual({ className }: { className?: string }) {
+    return <DefaultVisual className={className} label="Logistics & Dispatch" />;
+}
+
+function TrackrVisual({ className }: { className?: string }) {
+    return <DefaultVisual className={className} label="Real-Time Event Stream" />;
+}
+
+function ProofPointVisual({ className }: { className?: string }) {
+    return <DefaultVisual className={className} label="Cryptographic Verification" />;
+}
+
 const VISUALS: Record<string, (props: { className?: string }) => ReactElement> = {
     'sauti-ya-bajeti': BajetiVisual,
     'civic-rag-assistant': CivicRagVisual,
     'business-management-platform': BusinessPlatformVisual,
     'pharmacy-inventory-system': PharmacyVisual,
+    'frontier-containers': FrontierVisual,
+    'artwood-furniture': ArtwoodVisual,
+    'londry': LondryVisual,
+    'trackr': TrackrVisual,
+    'proofpoint': ProofPointVisual,
 };
 
 export function CardVisual({ slug, className }: CardVisualProps) {
-    const Visual = VISUALS[slug];
-    if (!Visual) return null;
+    const Visual = VISUALS[slug] || DefaultVisual;
     return <Visual className={className} />;
 }

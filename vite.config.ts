@@ -12,9 +12,17 @@ export default defineConfig({
     tailwindcss(),
     Sitemap({
       hostname: 'https://mills.co.ke',
+      exclude: ['/portfolio'],
+      robots: [
+        {
+          userAgent: '*',
+          disallow: '/portfolio',
+          allow: '/',
+        },
+      ],
       dynamicRoutes: [
         '/services',
-        '/portfolio',
+        '/contact',
         ...caseStudies.map((c) => `/work/${c.slug}`),
       ],
     })

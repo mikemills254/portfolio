@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async"
 import { Toaster } from "react-hot-toast"
-import { useLocation, Routes, Route } from "react-router-dom";
+import { useLocation, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { TooltipProvider } from "./components/ui/tooltip";
 import CaseStudy from "./pages/case-study";
 import Home from "./pages/home";
@@ -23,6 +23,11 @@ function ScrollToTop() {
     return null;
 }
 
+function LegacyWorkRedirect() {
+    const { slug } = useParams();
+    return <Navigate to={`/work/${slug}`} replace />;
+}
+
 export default function App() {
     return (
         <HelmetProvider>
@@ -31,15 +36,26 @@ export default function App() {
                     <ScrollToTop />
                     <Toaster />
                     <Routes>
+                        {/* Agency Core Routes */}
                         <Route path="/" element={<Home />} />
                         <Route path="/services" element={<Services />} />
-                        <Route path="/portfolio" element={<Portfolio />} />
                         <Route path="/contact" element={<ContactPage />} />
                         <Route path="/work/:slug" element={<CaseStudy />} />
+
+                        {/* Personal Recruiter Portfolio (noindex, unlinked in agency nav) */}
+                        <Route path="/portfolio" element={<Portfolio />} />
+
+                        {/* Backwards Compatibility & 301 Permanent Client Redirects */}
+                        <Route path="/case-studies/:slug" element={<LegacyWorkRedirect />} />
+                        <Route path="/case-study/:slug" element={<LegacyWorkRedirect />} />
+                        <Route path="/projects/:slug" element={<LegacyWorkRedirect />} />
+                        <Route path="/resume" element={<Navigate to="/portfolio" replace />} />
+
+                        {/* 404 Catch-All */}
                         <Route path="*" element={<NotFound />} />
                     </Routes>
                 </TooltipProvider>
             </QueryClientProvider>
         </HelmetProvider>
-    )
+    );
 }

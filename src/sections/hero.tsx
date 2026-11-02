@@ -64,7 +64,7 @@ export default function Hero() {
                         <div className="flex items-center gap-3">
                             <span className="h-px w-8 bg-foreground" />
                             <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                                AI &amp; RAG Engineer — Nairobi, Kenya
+                                AI &amp; RAG Systems Studio — Nairobi, Kenya
                             </span>
                         </div>
 
@@ -75,9 +75,9 @@ export default function Hero() {
                         </h1>
 
                         <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                            RAG and agentic AI engineering for teams who need it to work in
-                            production, not just in a demo. Based in Nairobi, working across
-                            East Africa and remote.
+                            We engineer production Retrieval-Augmented Generation (RAG) pipelines,
+                            agentic workflows, and robust full-stack web applications for businesses in
+                            Nairobi and international teams who need it to work in production, not just in a demo.
                         </p>
 
                         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -85,14 +85,14 @@ export default function Hero() {
                                 href="#contact"
                                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
                             >
-                                Book a Strategy Call
+                                Request a Proposal
                                 <ArrowRight className="h-4 w-4" />
                             </a>
                             <a
                                 href="#work"
                                 className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
                             >
-                                Explore Selected Work
+                                Explore Case Studies
                             </a>
                         </div>
 

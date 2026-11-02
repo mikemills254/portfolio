@@ -83,22 +83,22 @@ const KNOWLEDGE_BASE: KnowledgeChunk[] = [
     {
         keywords: ['stack', 'tech', 'technologies', 'typescript', 'python', 'langchain', 'pinecone', 'weaviate', 'vector', 'database', 'aws', 'docker'],
         answer:
-            'My core production stack uses TypeScript and Node.js for low-latency backend services, Python for custom vector embeddings, LangChain for tool-calling agentic workflows, vector stores (Pinecone, Weaviate, pgvector), state-of-the-art LLMs (OpenAI, Claude, open-weights), containerized with Docker on AWS.',
+            'Our core production stack uses TypeScript and Node.js for low-latency backend services, Python for custom vector embeddings, LangChain for tool-calling agentic workflows, vector stores (Pinecone, Weaviate, pgvector), state-of-the-art LLMs (OpenAI, Claude, open-weights), containerized with Docker on AWS.',
         source: 'Engineering Profile: Core Technologies',
         tags: ['TypeScript', 'Pinecone', 'LangChain', 'AWS'],
     },
     {
         keywords: ['remote', 'nairobi', 'kenya', 'timezone', 'location', 'hours', 'overlap'],
         answer:
-            'I am based in Nairobi, Kenya (UTC+3 / EAT). This offers excellent working overlap with European, Middle Eastern, and African timezones, and I maintain structured asynchronous communication routines with teams in the US and globally.',
+            'We are based in Nairobi, Kenya (UTC+3 / EAT). This offers excellent working overlap with European, Middle Eastern, and African timezones, and we maintain structured asynchronous communication routines with teams in the US and globally.',
         source: 'Location & Availability: Global Remote',
         tags: ['UTC+3', 'Global Remote'],
     },
     {
-        keywords: ['contact', 'book', 'call', 'schedule', 'email', 'strategy', 'talk', 'hire'],
+        keywords: ['contact', 'book', 'call', 'schedule', 'email', 'strategy', 'talk', 'hire', 'proposal'],
         answer:
-            'You can reach me directly at mike@mills.co.ke or book a 30-minute AI strategy call to discuss your architecture, project scope, or technical roadmap.',
-        source: 'Direct Booking: 30-min Strategy Call',
+            'You can reach us directly at hello@mills.co.ke or request a proposal / book an architecture scoping call to discuss your project scope or technical roadmap.',
+        source: 'Studio Booking: Architecture Scoping Call',
         tags: ['Direct Booking', 'Scoping Call'],
         hasCta: true,
     },
@@ -108,7 +108,7 @@ const QUICK_PROMPTS = [
     'Tell me about Sauti ya Bajeti',
     'How do you prevent hallucinations?',
     'Project vs Retainer engagement',
-    'Can I book a strategy call?',
+    'How do we request a proposal?',
 ]
 
 interface Message {
@@ -134,8 +134,8 @@ export default function FaqSection() {
             id: 'welcome',
             role: 'assistant',
             content:
-                'Hello! I am Mike\'s grounded portfolio assistant. Ask me anything about his RAG engineering, past case studies, tech stack, or engagement availability.',
-            source: 'Mills Portfolio Knowledge Base',
+                'Hello! I am the Mills Studio knowledge engine. Ask me anything about our RAG engineering, production case studies, tech stack, or client engagement models.',
+            source: 'Mills Studio Knowledge Base',
             tags: ['Grounded RAG', 'Active Engine'],
         },
     ])
@@ -176,8 +176,8 @@ export default function FaqSection() {
         return {
             keywords: [],
             answer:
-                'I design and build grounded RAG and agentic AI systems that work in production. You can explore my case studies (like Sauti ya Bajeti), inspect my engagement models, or schedule a strategy call to discuss your team\'s specific requirements.',
-            source: 'Mills Portfolio Knowledge Base §General',
+                'We design and engineer grounded RAG and agentic AI systems that work in production. You can explore our case studies (like Sauti ya Bajeti and Civic RAG), inspect our engagement models, or request a proposal for your team.',
+            source: 'Mills Studio Knowledge Base §General',
             tags: ['Grounded Retrieval', 'Production Spec'],
             hasCta: true,
         }
@@ -235,7 +235,7 @@ export default function FaqSection() {
                     </h2>
                     <p className="max-w-sm text-pretty leading-relaxed text-muted-foreground">
                         Browse common technical and engagement questions, or ask the grounded
-                        assistant directly to verify real-time retrieval from my case studies.
+                        assistant directly to verify real-time retrieval from our case studies.
                     </p>
                 </div>
 
@@ -311,7 +311,7 @@ export default function FaqSection() {
                                     Test the Grounded Assistant Live
                                 </h3>
                                 <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                                    Have a specific question not covered above? Query my portfolio knowledge base in real time to inspect live chunk retrieval, guardrail checks, and latency.
+                                    Have a specific question not covered above? Query our studio knowledge base in real time to inspect live chunk retrieval, guardrail checks, and latency.
                                 </p>
                             </div>
                             <div className="flex items-center gap-2 self-start rounded-full border border-border bg-background px-3 py-1 font-mono text-[11px] text-muted-foreground md:self-auto">
@@ -397,7 +397,7 @@ export default function FaqSection() {
                                                     href="#contact"
                                                     className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
                                                 >
-                                                    Book a Strategy Call
+                                                    Request a Proposal
                                                     <ArrowRight className="h-3 w-3" />
                                                 </a>
                                             )}
@@ -444,7 +444,7 @@ export default function FaqSection() {
                                         type="text"
                                         value={input}
                                         onChange={(e) => setInput(e.target.value)}
-                                        placeholder="Ask about my AI systems, case studies, tech stack, or rates..."
+                                        placeholder="Ask about our AI systems, case studies, tech stack, or rates..."
                                         className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
                                     />
                                     <button
