@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
+import { Eyebrow } from '../components/ui/eyebrow'
+import { TONES, toneAt } from '../lib/palette'
 import {
     ChevronDown,
     Send,
@@ -220,18 +222,13 @@ export default function FaqSection() {
         <section id="faq" className="border-b border-border py-28 md:py-36">
             <div className="mx-auto max-w-6xl px-6">
                 {/* Section Header */}
-                <div className="flex items-center gap-3">
-                    <span className="h-px w-8 bg-foreground" />
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                        FAQ &amp; Interactive RAG Engine
-                    </span>
-                </div>
+                <Eyebrow tone="lime">FAQ &amp; Interactive RAG Engine</Eyebrow>
 
                 <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                    <h2 className="max-w-xl text-balance text-4xl font-medium leading-[1.02] tracking-tight md:text-5xl">
+                    <h2 className="max-w-xl text-balance font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] md:text-5xl">
                         Questions, answered.
                         <br />
-                        Or test the engine live.
+                        Or test the engine <span className={`marker ${TONES.lime.marker}`}>live.</span>
                     </h2>
                     <p className="max-w-sm text-pretty leading-relaxed text-muted-foreground">
                         Browse common technical and engagement questions, or ask the grounded
@@ -243,7 +240,7 @@ export default function FaqSection() {
                 <div className="mt-14 space-y-4">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                            <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-lime-deep" />
                             <span>Curated Client Questions</span>
                         </div>
                         <span className="font-mono text-[11px] text-muted-foreground">
@@ -251,18 +248,20 @@ export default function FaqSection() {
                         </span>
                     </div>
 
-                    <div className="divide-y divide-border rounded-2xl border border-border bg-card/40">
+                    <div className="divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
                         {FAQS.map((faq, index) => {
                             const isOpen = openIndex === index
+                            const tone = toneAt(index)
                             return (
-                                <div key={faq.question} className="p-6 transition-colors hover:bg-card/70 sm:p-7">
+                                <div key={faq.question} className={`p-6 transition-colors sm:p-7 ${isOpen ? 'bg-lime/20' : 'hover:bg-lime/10'}`}>
                                     <button
                                         type="button"
                                         onClick={() => setOpenIndex(isOpen ? null : index)}
                                         className="flex w-full items-start justify-between gap-6 text-left"
                                     >
                                         <div className="space-y-1.5">
-                                            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                                            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                                                <span className={`h-1.5 w-1.5 rounded-full ${tone.dot}`} />
                                                 {faq.category}
                                             </span>
                                             <h3 className="text-lg font-medium text-foreground sm:text-xl">
@@ -270,7 +269,7 @@ export default function FaqSection() {
                                             </h3>
                                         </div>
                                         <span
-                                            className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border transition-transform duration-200 ${isOpen ? 'rotate-180 bg-accent text-foreground' : 'text-muted-foreground'
+                                            className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border transition-transform duration-200 ${isOpen ? 'rotate-180 border-lime-deep bg-lime text-primary' : 'text-muted-foreground'
                                                 }`}
                                         >
                                             <ChevronDown className="h-4 w-4" />
@@ -300,14 +299,14 @@ export default function FaqSection() {
 
                 {/* Part 2: Interactive Grounded Assistant (Full Width) */}
                 <div className="mt-16 sm:mt-20">
-                    <div className="space-y-6 rounded-3xl border border-border bg-card/40 p-6 sm:p-8">
+                    <div className="space-y-6 rounded-3xl border border-border bg-lime/15 p-6 sm:p-8">
                         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                             <div className="space-y-1.5">
                                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
                                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                     <span>Interactive Verification Engine</span>
                                 </div>
-                                <h3 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+                                <h3 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                                     Test the Grounded Assistant Live
                                 </h3>
                                 <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
@@ -315,20 +314,20 @@ export default function FaqSection() {
                                 </p>
                             </div>
                             <div className="flex items-center gap-2 self-start rounded-full border border-border bg-background px-3 py-1 font-mono text-[11px] text-muted-foreground md:self-auto">
-                                <Database className="h-3 w-3 text-foreground" />
+                                <Database className="h-3 w-3 text-ultramarine" />
                                 <span>Local Vector Index · Cosine &ge; 0.85</span>
                             </div>
                         </div>
 
                         {/* Terminal Window */}
-                        <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                        <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_40px_-24px_rgba(31,42,37,0.45)]">
                             {/* Window Header */}
                             <div className="flex items-center justify-between border-b border-border bg-secondary/40 px-4 py-3 sm:px-5">
                                 <div className="flex items-center gap-2.5">
                                     <div className="flex items-center gap-1.5">
-                                        <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-                                        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                                        <span className="h-2.5 w-2.5 rounded-full bg-coral" />
+                                        <span className="h-2.5 w-2.5 rounded-full bg-sunflower" />
+                                        <span className="h-2.5 w-2.5 rounded-full bg-lime-deep" />
                                     </div>
                                     <span className="mx-1 h-3 w-px bg-border" />
                                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
@@ -356,7 +355,7 @@ export default function FaqSection() {
                                             key={prompt}
                                             type="button"
                                             onClick={() => handleSend(prompt)}
-                                            className="rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground active:scale-95"
+                                            className="rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-sunflower hover:text-primary active:scale-95"
                                         >
                                             {prompt}
                                         </button>
@@ -377,8 +376,8 @@ export default function FaqSection() {
                                     >
                                         <div
                                             className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed sm:text-base ${msg.role === 'user'
-                                                ? 'bg-primary text-primary-foreground'
-                                                : 'border border-border bg-background text-foreground'
+                                                ? 'rounded-br-md bg-ultramarine text-white'
+                                                : 'rounded-bl-md border border-border bg-background text-foreground'
                                                 }`}
                                         >
                                             <p className="leading-relaxed">{msg.content}</p>
@@ -395,7 +394,7 @@ export default function FaqSection() {
                                             {msg.hasCta && (
                                                 <a
                                                     href="#contact"
-                                                    className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                                                    className="lift mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 font-mono text-xs font-medium text-primary-foreground"
                                                 >
                                                     Request a Proposal
                                                     <ArrowRight className="h-3 w-3" />
@@ -424,7 +423,7 @@ export default function FaqSection() {
 
                                 {isTyping && (
                                     <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background p-3.5 font-mono text-xs text-muted-foreground">
-                                        <Database className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
+                                        <Database className="h-3.5 w-3.5 animate-spin text-ultramarine" />
                                         <span>Retrieving chunks &amp; verifying guardrails...</span>
                                     </div>
                                 )}
@@ -439,7 +438,7 @@ export default function FaqSection() {
                                 }}
                                 className="border-t border-border bg-background p-3.5 sm:p-4"
                             >
-                                <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 focus-within:border-foreground/40">
+                                <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 focus-within:border-ultramarine focus-within:ring-2 focus-within:ring-ultramarine/20">
                                     <input
                                         type="text"
                                         value={input}
@@ -450,7 +449,7 @@ export default function FaqSection() {
                                     <button
                                         type="submit"
                                         disabled={!input.trim() || isTyping}
-                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ultramarine text-white transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
                                         aria-label="Send query"
                                     >
                                         <Send className="h-4 w-4" />

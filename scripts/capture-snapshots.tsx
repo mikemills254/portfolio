@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import Services from '../src/pages/services';
 import Portfolio from '../src/pages/portfolio';
 import ContactPage from '../src/pages/contact';
+import About from '../src/pages/about';
 import CaseStudy from '../src/pages/case-study';
 import { caseStudies } from '../src/data/case-studies';
 
@@ -29,8 +30,9 @@ interface RouteToCapture {
 }
 
 const routes: RouteToCapture[] = [
-    { key: 'services', route: '/services', pattern: '/services', element: <Services />, expectedMarker: 'Intelligent Systems' },
+    { key: 'services', route: '/services', pattern: '/services', element: <Services />, expectedMarker: 'software your business' },
     { key: 'contact', route: '/contact', pattern: '/contact', element: <ContactPage />, expectedMarker: 'proposal' },
+    { key: 'about', route: '/about', pattern: '/about', element: <About />, expectedMarker: 'About Mills' },
     { key: 'portfolio', route: '/portfolio', pattern: '/portfolio', element: <Portfolio />, expectedMarker: 'Michael Mills Ngaira' },
     ...caseStudies.map((cs) => ({
         key: `work-${cs.slug}`,

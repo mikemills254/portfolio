@@ -1,11 +1,21 @@
+// Source of truth: Michael's CV. Keep this in step with public/cv-michael-mills.pdf.
+// Deliberately leaves out years of experience, phone number and references.
+
 export interface ExperienceItem {
     period: string;
     role: string;
     organization: string;
-    location: string;
+    location?: string;
     description: string;
     highlights: string[];
     stack: string[];
+}
+
+export interface EarlierRole {
+    period: string;
+    role: string;
+    organization: string;
+    description: string;
 }
 
 export interface EducationItem {
@@ -20,7 +30,6 @@ export interface PersonalProfile {
     name: string;
     title: string;
     location: string;
-    experienceYears: string;
     summary: string;
     cvPath: string;
     socials: {
@@ -35,90 +44,118 @@ export interface PersonalProfile {
     coreStack: string[];
     education: EducationItem[];
     experience: ExperienceItem[];
+    earlierExperience: EarlierRole[];
 }
 
 export const personalProfile: PersonalProfile = {
     name: 'Michael Mills Ngaira',
-    title: 'AI & RAG Engineer',
+    title: 'AI Engineer & Full-Stack Developer',
     location: 'Nairobi, Kenya',
-    experienceYears: '~3 years',
     summary:
-        'Software engineer with ~3 years of production experience specializing in Retrieval-Augmented Generation (RAG) pipelines, agentic workflows, and distributed backend systems. Experienced in structuring deterministic document ingestion, vector retrieval with cosine guardrails, and building full-stack web applications with Node.js/TypeScript, PostgreSQL, and React/Next.js.',
+        'AI and full-stack software engineer who designs and delivers secure, scalable software across backend, frontend, cloud and AI. I build LLM-powered products, Retrieval-Augmented Generation (RAG) systems and AI tools for enterprises with Node.js, TypeScript, Python and SQL databases, and ship them to production on AWS and Azure.',
     cvPath: '/cv-michael-mills.pdf',
     socials: {
         github: 'https://github.com/mikemills254',
         linkedin: 'https://www.linkedin.com/in/mills-mike/',
-        email: 'mike@mills.co.ke',
+        // Personal address for recruiters (matches the CV). The studio uses mike@mills.co.ke.
+        email: 'mikemills930@gmail.com',
     },
     coreStack: [
-        'Node.js',
         'TypeScript',
-        'NestJS',
-        'Next.js',
+        'Node.js',
+        'Python',
         'React',
-        'Prisma',
+        'React Native',
         'PostgreSQL',
+        'MongoDB',
         'Redis',
-        'BullMQ',
-        'Docker',
-        'AWS',
         'LangChain',
         'Pinecone',
+        'Docker',
+        'AWS',
+        'Azure',
     ],
     skills: [
         {
-            category: 'AI & RAG Systems',
-            skills: ['LangChain', 'Pinecone', 'Vector Embeddings', 'Hybrid Search', 'Guardrail Engineering', 'LLM Integration', 'Prompt Architecture'],
+            category: 'AI & Machine Learning',
+            skills: ['LangChain', 'Pinecone', 'Chroma', 'Weaviate', 'Embedding models', 'RAG systems', 'LLM integration', 'Prompt engineering'],
         },
         {
             category: 'Backend & Data',
-            skills: ['Node.js', 'TypeScript', 'NestJS', 'PostgreSQL', 'Prisma ORM', 'Redis', 'BullMQ Queueing', 'REST & GraphQL APIs'],
+            skills: ['Node.js', 'TypeScript', 'Python', 'RESTful APIs', 'Authentication systems', 'PostgreSQL', 'MongoDB', 'Redis', 'Firebase'],
         },
         {
-            category: 'Frontend & Web',
-            skills: ['React', 'Next.js', 'Tailwind CSS', 'Progressive Web Apps (PWA)', 'State Management', 'HTML5/Semantic Web'],
+            category: 'Frontend & Mobile',
+            skills: ['React', 'React Native', 'Expo', 'Redux Toolkit', 'Tailwind CSS', 'Bootstrap', 'HTML & CSS'],
         },
         {
-            category: 'DevOps & Infrastructure',
-            skills: ['Docker', 'AWS (ECS, S3, CloudFront)', 'CI/CD Pipelines', 'Linux Administration', 'Performance Profiling'],
+            category: 'Cloud, DevOps & Tools',
+            skills: ['AWS', 'Azure', 'Docker', 'Coolify', 'Render', 'CI/CD', 'GitHub', 'Postman', 'Figma'],
         },
     ],
     education: [
         {
-            period: '2019 — 2023',
+            period: '2023',
             degree: 'BSc. Computer Science',
             institution: 'Maasai Mara University',
-            location: 'Narok / Nairobi, Kenya',
-            notes: 'Coursework in Data Structures, Algorithms, Distributed Systems, Database Management Systems, and Software Engineering.',
+            location: 'Narok, Kenya',
+            notes: 'Second Class Honours.',
         },
     ],
     experience: [
         {
-            period: '2023 — Present',
-            role: 'Founder & Lead Systems Engineer',
-            organization: 'Mills (mills.co.ke)',
-            location: 'Nairobi, Kenya',
+            period: '2025 — Present',
+            role: 'AI & RAG Engineer (Full Stack)',
+            organization: 'ColMusk Limited',
             description:
-                'Architecting custom RAG systems, agentic workflows, and full-stack web platforms for Kenyan SMEs, civic organizations, and international clients.',
+                'Building AI-powered enterprise applications with Retrieval-Augmented Generation, vector databases and large language models for knowledge management and customer support.',
             highlights: [
-                'Engineered the RAG query engine for Sauti ya Bajeti, recognized by the Open Government Partnership (OGP) for civic budget access.',
-                'Designed a modular vector search ingestion pipeline that cut development time for subsequent civic knowledge tools by ~50%.',
-                'Developed and deployed production full-stack web applications, business platforms, and inventory systems.',
+                'Built an enterprise AI knowledge platform for semantic search and context-aware answers across large document repositories, owning the full pipeline from ingestion and chunking to embeddings, vector search and guarded LLM responses.',
+                'Developed an AI assistant that gives finance professionals policy-grounded answers from financial regulations, budget frameworks and audit guidelines, with domain-specific prompting and a secure AWS deployment.',
+                'Architected a reusable internal library for RAG systems (ingestion, chunking, embeddings, retrieval) that cut development time for new AI applications by about 50%.',
+                'Guide developer trainees through AI application development.',
             ],
-            stack: ['TypeScript', 'Node.js', 'NestJS', 'LangChain', 'Pinecone', 'PostgreSQL', 'Redis', 'Docker', 'AWS'],
+            stack: ['Node.js', 'TypeScript', 'LangChain', 'Pinecone', 'OpenAI', 'GPT-4', 'AWS', 'Azure', 'Docker'],
         },
         {
-            period: '2022 — 2023',
-            role: 'Software Engineer',
-            organization: 'Engineering Contracts & Products',
-            location: 'Nairobi, Kenya',
+            period: 'Oct 2024 — Dec 2025',
+            role: 'Software Developer (Backend)',
+            organization: 'Liquid Hack Group',
             description:
-                'Built backend services, RESTful APIs, and database models for inventory management, service business platforms, and web applications.',
+                'Built and maintained APIs, optimized database performance and supported the deployment and stability of web applications.',
             highlights: [
-                'Implemented role-based access control (RBAC) and third-party accounting integrations for multi-location service businesses.',
-                'Constructed hospital pharmacy dispensing and stock tracking portal with real-time alerting to prevent stockouts and expiry waste.',
+                'Developed the backend APIs for a POS and business management platform for salons and barbershops: bookings, staff profiles, inventory and transactions.',
+                'Implemented role-based access control and a Zoho Books integration for automated financial tracking and reporting.',
+                'Ran deployments and server operations on Coolify to keep APIs stable and environments reliable.',
             ],
-            stack: ['Node.js', 'TypeScript', 'React', 'PostgreSQL', 'MongoDB', 'Docker'],
+            stack: ['Node.js', 'TypeScript', 'MongoDB', 'REST APIs', 'Zoho Books API', 'Docker', 'Coolify'],
+        },
+        {
+            period: 'Oct 2023 — Oct 2024',
+            role: 'Software Developer',
+            organization: 'Graph Technologies',
+            description:
+                'Built and improved web portals for hospital operations, pharmacy inventory and day-to-day staff workflows.',
+            highlights: [
+                'Developed a pharmacy management portal for medicine inventory, prescription dispensing and procurement.',
+                'Added real-time stock monitoring and expiry-date tracking, and optimized database queries for speed and regulatory compliance.',
+            ],
+            stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'React', 'Tailwind CSS', 'Docker', 'Figma'],
+        },
+    ],
+    earlierExperience: [
+        {
+            period: 'Jan — Jul 2024',
+            role: 'Backend Software Developer',
+            organization: 'Hadi & Company',
+            description:
+                'Built secure backend services, authentication and scalable APIs for mobile and web apps, with query optimization and automated testing.',
+        },
+        {
+            period: 'Apr — Jul 2023',
+            role: 'Industrial Training',
+            organization: 'Kenya Urban Roads Authority',
+            description: 'Hardware maintenance, operating system installs, network setup and IT support for staff workstations.',
         },
     ],
 };

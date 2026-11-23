@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { Seo } from '../components/seo';
+import { routeMeta } from '../lib/route-meta';
 import { AgencyNavbar } from '../components/layout/agency-navbar';
 import { AgencyFooter } from '../components/layout/agency-footer';
+import { Eyebrow } from '../components/ui/eyebrow';
+import { Confetti } from '../components/ui/confetti';
+import { toneAt } from '../lib/palette';
 import { ArrowRight, Mail, Clock, MapPin, Send, CheckCircle2 } from 'lucide-react';
 
 function LinkedinIcon({ className }: { className?: string }) {
@@ -57,11 +61,7 @@ export default function ContactPage() {
 
     return (
         <>
-            <Seo
-                title="Request a Proposal &amp; Contact | Mills — AI &amp; RAG Systems Studio"
-                description="Request a project proposal or book an architecture scoping call with Mills. AI &amp; RAG systems engineering studio based in Nairobi, Kenya."
-                canonical="https://mills.co.ke/contact"
-            >
+            <Seo {...routeMeta['/contact']}>
                 <script type="application/ld+json">
                     {JSON.stringify({
                         '@context': 'https://schema.org',
@@ -75,20 +75,16 @@ export default function ContactPage() {
             </Seo>
             <main className="min-h-dvh w-full flex flex-col relative bg-background" data-testid="page-contact">
                 <AgencyNavbar />
+                {submitted && <Confetti />}
 
                 <div className="grow pt-36 md:pt-44 pb-24">
                     <div className="mx-auto max-w-5xl px-6">
                         {/* Header */}
-                        <div className="flex items-center gap-3">
-                            <span className="h-px w-8 bg-foreground" />
-                            <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                                Client Engagement
-                            </span>
-                        </div>
-                        <h1 className="mt-6 text-balance text-5xl font-medium leading-[1.0] tracking-tight md:text-7xl">
+                        <Eyebrow tone="coral">Client Engagement</Eyebrow>
+                        <h1 className="mt-6 text-balance font-display text-5xl font-extrabold leading-[0.98] tracking-[-0.035em] md:text-7xl">
                             Request a
                             <br />
-                            proposal.
+                            <span className="marker">proposal.</span>
                         </h1>
 
                         <p className="mt-8 text-pretty text-lg leading-relaxed text-muted-foreground max-w-2xl">
@@ -100,17 +96,17 @@ export default function ContactPage() {
                         <div className="mt-16 grid gap-12 lg:grid-cols-12">
                             {/* Left Form Column (7 cols) */}
                             <div className="lg:col-span-7">
-                                <div className="rounded-3xl border border-border bg-card/50 p-7 md:p-9 shadow-sm">
-                                    <h2 className="text-xl font-medium tracking-tight mb-6">
+                                <div className="rounded-3xl border border-border bg-card p-7 md:p-9 shadow-[0_18px_40px_-28px_rgba(31,42,37,0.45)]">
+                                    <h2 className="font-display text-2xl font-bold tracking-tight mb-6">
                                         Project Inquiry Form
                                     </h2>
 
                                     {submitted ? (
-                                        <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-8 text-center space-y-3">
-                                            <div className="mx-auto w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-600 flex items-center justify-center">
+                                        <div className="rounded-2xl border border-lime-deep/40 bg-lime/25 p-8 text-center space-y-3">
+                                            <div className="mx-auto w-12 h-12 rounded-full bg-lime text-primary flex items-center justify-center">
                                                 <CheckCircle2 className="w-5 h-5" />
                                             </div>
-                                            <h3 className="text-lg font-semibold text-foreground">Inquiry Ready to Send</h3>
+                                            <h3 className="font-display text-xl font-bold text-foreground">Inquiry ready to send</h3>
                                             <p className="text-sm text-muted-foreground max-w-md mx-auto">
                                                 Your email client should have opened with your project brief. You can also email us directly at{' '}
                                                 <a href="mailto:hello@mills.co.ke" className="text-foreground underline font-medium">
@@ -131,7 +127,7 @@ export default function ContactPage() {
                                                         value={name}
                                                         onChange={(e) => setName(e.target.value)}
                                                         placeholder="e.g. Alex Kamau"
-                                                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40"
+                                                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-shadow focus:outline-none focus:border-ultramarine focus:ring-2 focus:ring-ultramarine/20"
                                                     />
                                                 </div>
                                                 <div className="space-y-1.5">
@@ -144,7 +140,7 @@ export default function ContactPage() {
                                                         value={email}
                                                         onChange={(e) => setEmail(e.target.value)}
                                                         placeholder="alex@company.com"
-                                                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40"
+                                                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-shadow focus:outline-none focus:border-ultramarine focus:ring-2 focus:ring-ultramarine/20"
                                                     />
                                                 </div>
                                             </div>
@@ -158,7 +154,7 @@ export default function ContactPage() {
                                                     value={company}
                                                     onChange={(e) => setCompany(e.target.value)}
                                                     placeholder="Company or venture name"
-                                                    className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40"
+                                                    className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-shadow focus:outline-none focus:border-ultramarine focus:ring-2 focus:ring-ultramarine/20"
                                                 />
                                             </div>
 
@@ -169,7 +165,7 @@ export default function ContactPage() {
                                                 <select
                                                     value={service}
                                                     onChange={(e) => setService(e.target.value)}
-                                                    className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-foreground/40"
+                                                    className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground transition-shadow focus:outline-none focus:border-ultramarine focus:ring-2 focus:ring-ultramarine/20"
                                                 >
                                                     {SERVICES_OPTIONS.map((opt) => (
                                                         <option key={opt} value={opt}>
@@ -189,13 +185,13 @@ export default function ContactPage() {
                                                     value={message}
                                                     onChange={(e) => setMessage(e.target.value)}
                                                     placeholder="Briefly describe your use case, data sources, or target deadline..."
-                                                    className="w-full rounded-xl border border-border bg-background p-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40"
+                                                    className="w-full rounded-xl border border-border bg-background p-4 text-sm text-foreground placeholder:text-muted-foreground transition-shadow focus:outline-none focus:border-ultramarine focus:ring-2 focus:ring-ultramarine/20"
                                                 />
                                             </div>
 
                                             <button
                                                 type="submit"
-                                                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer"
+                                                className="lift w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-medium text-primary-foreground cursor-pointer"
                                             >
                                                 <Send className="h-4 w-4" />
                                                 <span>Send Proposal Request</span>
@@ -207,13 +203,15 @@ export default function ContactPage() {
 
                             {/* Right Channels & Info Column (5 cols) */}
                             <div className="lg:col-span-5 flex flex-col gap-6">
-                                <div className="rounded-3xl border border-border bg-card/50 p-7 md:p-8 flex flex-col gap-5">
+                                <div className="rounded-3xl bg-sunflower/25 p-7 md:p-8 flex flex-col gap-5">
                                     <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                                         Studio Location &amp; Status
                                     </h2>
 
                                     <div className="flex items-start gap-3.5">
-                                        <MapPin className="h-5 w-5 text-foreground shrink-0 mt-0.5" />
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-coral text-primary">
+                                            <MapPin className="h-4 w-4" />
+                                        </span>
                                         <div>
                                             <p className="font-medium text-foreground text-sm">Nairobi, Kenya</p>
                                             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -223,7 +221,9 @@ export default function ContactPage() {
                                     </div>
 
                                     <div className="flex items-start gap-3.5">
-                                        <Clock className="h-5 w-5 text-foreground shrink-0 mt-0.5" />
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ultramarine text-white">
+                                            <Clock className="h-4 w-4" />
+                                        </span>
                                         <div>
                                             <p className="font-medium text-foreground text-sm">Response Time</p>
                                             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -238,18 +238,19 @@ export default function ContactPage() {
                                         Direct Channels
                                     </h2>
 
-                                    {CHANNELS.map((channel) => {
+                                    {CHANNELS.map((channel, i) => {
                                         const Icon = channel.icon;
+                                        const tone = toneAt(i, 2);
                                         return (
                                             <a
                                                 key={channel.label}
                                                 href={channel.href}
                                                 target={channel.label === 'LinkedIn Studio' ? '_blank' : undefined}
                                                 rel={channel.label === 'LinkedIn Studio' ? 'noopener noreferrer' : undefined}
-                                                className="group rounded-2xl border border-border bg-card/50 p-5 hover:bg-card transition-colors block text-left"
+                                                className={`lift group rounded-2xl border border-border bg-card p-5 block text-left ${tone.hoverBorder}`}
                                             >
                                                 <div className="flex items-center gap-3">
-                                                    <div className="rounded-full bg-primary/5 p-2 text-foreground">
+                                                    <div className={`rounded-full p-2 ${tone.fill}`}>
                                                         <Icon className="h-4 w-4" />
                                                     </div>
                                                     <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">

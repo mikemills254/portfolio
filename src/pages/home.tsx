@@ -12,8 +12,8 @@ export default function Home() {
     return (
         <>
             <Seo
-                title="Mills | AI & RAG Systems Engineering Studio — Nairobi, Kenya"
-                description="AI & RAG systems engineering studio based in Nairobi, Kenya. We engineer production Retrieval-Augmented Generation pipelines, agentic workflows, and full-stack web applications for East African SMEs and international clients."
+                title="Mills | Software, Mobile App & AI Development Studio — Nairobi, Kenya"
+                description="Software development studio in Nairobi, Kenya. We build native iOS and Android apps with React Native, web platforms and business systems, and specialize in production AI & RAG systems for East African SMEs and international clients."
                 canonical="https://mills.co.ke/"
             >
                 <script type="application/ld+json">

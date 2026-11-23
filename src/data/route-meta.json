@@ -1,0 +1,24 @@
+{
+    "/portfolio": {
+        "title": "Michael Mills Ngaira | AI Engineer & Full-Stack Developer",
+        "description": "AI engineer and full-stack developer in Nairobi, Kenya, open to AI, RAG, backend and full-stack roles. LLM and RAG systems, APIs, web platforms and React Native apps.",
+        "canonical": "https://mills.co.ke/portfolio",
+        "type": "profile",
+        "robots": "noindex, nofollow"
+    },
+    "/about": {
+        "title": "About Mills | AI & RAG Systems Studio in Nairobi, Kenya",
+        "description": "Mills is an AI & RAG systems engineering studio founded in Nairobi in 2023. We build grounded retrieval pipelines, agentic workflows and full-stack web apps for Kenyan SMEs, civic organizations and international teams.",
+        "canonical": "https://mills.co.ke/about"
+    },
+    "/services": {
+        "title": "Software Development & AI Services | Mills — Nairobi, Kenya",
+        "description": "Custom software development studio in Nairobi, Kenya. We build web applications, SaaS platforms, native iOS and Android apps with React Native, business systems and websites, with specialist AI & RAG engineering.",
+        "canonical": "https://mills.co.ke/services"
+    },
+    "/contact": {
+        "title": "Request a Proposal & Contact | Mills — AI & RAG Systems Studio",
+        "description": "Request a project proposal or book an architecture scoping call with Mills. AI & RAG systems engineering studio based in Nairobi, Kenya.",
+        "canonical": "https://mills.co.ke/contact"
+    }
+}

@@ -23,6 +23,7 @@ export default defineConfig({
       dynamicRoutes: [
         '/services',
         '/contact',
+        '/about',
         ...caseStudies.map((c) => `/work/${c.slug}`),
       ],
     })

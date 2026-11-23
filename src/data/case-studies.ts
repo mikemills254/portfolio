@@ -112,164 +112,6 @@ export const caseStudies: CaseStudy[] = [
         relatedSlug: 'sauti-ya-bajeti',
     },
     {
-        slug: 'frontier-containers',
-        category: 'Industrial & Architecture · Web App',
-        title: 'Frontier Containers: Digital Platform Redesign',
-        summary:
-            'Complete web platform redesign for Frontier Containers, Kenya’s premier container conversion and fabrication specialists. Modernized the online experience with technical conversion specifications, interactive container modification catalogs, and a streamlined quote inquiry funnel.',
-        role: 'Full-Stack Web Engineering Agency — information architecture, responsive UI engineering, interactive catalog, and inquiry pipeline.',
-        problem:
-            'Clients seeking custom shipping container conversions (site offices, container homes, pop-up cafes, storage units) found it difficult to explore structural modification options, specifications, and request tailored quotes through the legacy web presence.',
-        whatWeBuilt:
-            'A high-performance modern web application featuring categorized container modification specifications, architectural layout breakdowns, photo showcases, and an interactive quote configuration form designed for high conversion.',
-        approach: [
-            {
-                title: 'Information Architecture Redesign',
-                description:
-                    'Structured complex conversion offerings (commercial, residential, specialized industrial) into clear visual paths with detailed technical specs.',
-            },
-            {
-                title: 'Interactive Catalog & Inquiry Funnel',
-                description:
-                    'Built structured inquiry forms capturing dimensions, insulation choices, electrical fittings, and delivery locations.',
-            },
-            {
-                title: 'Performance & Local SEO Optimization',
-                description:
-                    'Optimized image delivery, semantic metadata, and mobile responsiveness for high-speed browsing on Kenyan mobile networks.',
-            },
-        ],
-        outcome:
-            '[TODO: Insert verified metrics from client, e.g., % increase in quote inquiries, bounce rate reduction, or client quote]. Modernized brand credibility and improved lead qualification for container conversion projects in Nairobi and East Africa.',
-        stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-        diagram: [
-            ['Container Catalog & Specs'],
-            ['Client Configuration Flow'],
-            ['Inquiry Validation Engine'],
-            ['Sales Lead Delivery'],
-        ],
-        hasTodoMetrics: true,
-    },
-    {
-        slug: 'artwood-furniture',
-        category: 'Custom Furniture & E-Commerce · Web Platform',
-        title: 'Artwood Furniture Kenya: Showcase & Custom Order Demo',
-        summary:
-            'High-end furniture showcase platform and bespoke order quotation demo engineered for Artwood Furniture Kenya, presenting bespoke Kenyan hardwood craftsmanship, architectural joinery, and custom finish configurators.',
-        role: 'Full-Stack Developer & UI Architect — catalog system, bespoke quotation flow, and responsive presentation layer.',
-        problem:
-            'High-end furniture makers in Kenya rely on bespoke craftsmanship and custom timber sourcing, but standard e-commerce carts fail to communicate wood grain quality, finish options, or custom sizing requirements.',
-        whatWeBuilt:
-            'An elegant digital portfolio and quotation demo highlighting artisan woodwork, custom material choices (mahogany, teak, cypress), and an interactive quote request builder.',
-        approach: [
-            {
-                title: 'Visual-First Craftsmanship Showcase',
-                description:
-                    'Engineered an editorial gallery displaying timber textures, joint details, and room-scale staging.',
-            },
-            {
-                title: 'Custom Specification Builder',
-                description:
-                    'Created an intuitive interface allowing customers to select timber types, dimensions, and fabric finishes for custom pieces.',
-            },
-            {
-                title: 'Fast Mobile Experience',
-                description:
-                    'Optimized media delivery and progressive image loading to guarantee fast load times on local mobile networks.',
-            },
-        ],
-        outcome:
-            '[TODO: Insert verified outcome / demo feedback / client results]. Established a digital experience matching the premium tactile quality of Artwood’s handcrafted woodwork.',
-        stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-        diagram: [
-            ['Artisan Hardwood Catalog'],
-            ['Custom Material Configurator'],
-            ['Bespoke Quote Generator'],
-            ['Sales Notification System'],
-        ],
-        hasTodoMetrics: true,
-    },
-    {
-        slug: 'londry',
-        category: 'On-Demand Logistics & SaaS · Live Product',
-        title: 'Londry: On-Demand Laundry & Dry Cleaning Platform',
-        summary:
-            'Production full-stack service platform connecting customers with laundry and dry-cleaning services — featuring scheduling, pickup routing, automated pricing tiers, and real-time order tracking.',
-        role: 'Creator & Lead Full-Stack Engineer — product architecture, API services, database design, and mobile-friendly web client.',
-        problem:
-            'Urban laundry customers and service providers in Nairobi often struggle with manual phone coordination, uncertain pickup windows, and paper receipts with no live status updates.',
-        whatWeBuilt:
-            'A unified logistics and order management platform with scheduling workflows, automated garment itemization, status notification webhooks, and administrative management dashboards.',
-        approach: [
-            {
-                title: 'Pickup & Delivery Scheduling Engine',
-                description:
-                    'Built date/time slot reservation logic considering regional zones and courier capacity.',
-            },
-            {
-                title: 'Real-Time Order Lifecycle',
-                description:
-                    'Engineered state machine managing stages: Picked Up &rarr; In Washing &rarr; Quality Check &rarr; Ready for Delivery.',
-            },
-            {
-                title: 'Secure Transaction & Account Layer',
-                description:
-                    'Implemented customer order history, itemized invoicing, and payment processing.',
-            },
-        ],
-        outcome:
-            '[TODO: Insert live operational metrics, e.g., active orders processed, monthly active users, or service turnaround time]. Live product providing transparent end-to-end laundry logistics.',
-        stack: ['Node.js', 'TypeScript', 'React', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
-        diagram: [
-            ['Customer Booking Web App'],
-            ['Order Lifecycle API'],
-            ['PostgreSQL & State Machine'],
-            ['Dispatch & Status Tracking'],
-        ],
-        isLiveProduct: true,
-        hasTodoMetrics: true,
-    },
-    {
-        slug: 'trackr',
-        category: 'Operations & Real-Time Tracking · Live Product',
-        title: 'Trackr: Real-Time Activity & Workflow Tracker',
-        summary:
-            'Low-latency event logging and workflow tracking application engineered for operations teams requiring real-time state synchronization, audit logging, and task monitoring.',
-        role: 'Creator & Lead Backend Engineer — high-throughput event ingestion, Redis caching, and real-time dashboard.',
-        problem:
-            'Modern operations teams managing distributed tasks need continuous real-time state tracking without the lag and overhead of heavy monolithic enterprise tools.',
-        whatWeBuilt:
-            'A high-performance lightweight tracking platform utilizing Redis and Node.js for instantaneous event registration, websocket status streaming, and historical audit query dashboards.',
-        approach: [
-            {
-                title: 'Low-Latency Event Ingestion',
-                description:
-                    'Built lightweight API endpoints optimized for rapid event ingestion and sub-50ms acknowledgment.',
-            },
-            {
-                title: 'Redis Caching & Queueing',
-                description:
-                    'Employed Redis and BullMQ for reliable event buffering and background processing under high concurrency.',
-            },
-            {
-                title: 'Live Operational Dashboard',
-                description:
-                    'Developed a clean, real-time dashboard displaying operational metrics, status alerts, and log trails.',
-            },
-        ],
-        outcome:
-            '[TODO: Insert live performance metrics, e.g., events processed per second, latency benchmarks, or active team counts]. Deployed live service delivering reliable operational event visibility.',
-        stack: ['Node.js', 'TypeScript', 'Redis', 'BullMQ', 'PostgreSQL', 'React'],
-        diagram: [
-            ['Client Event Producers'],
-            ['Ingestion API & BullMQ'],
-            ['Redis & PostgreSQL Storage'],
-            ['Live Monitoring Dashboard'],
-        ],
-        isLiveProduct: true,
-        hasTodoMetrics: true,
-    },
-    {
         slug: 'proofpoint',
         category: 'Verification & Data Integrity · Live Product',
         title: 'ProofPoint: Verification & Proof-Logging Platform',
@@ -386,6 +228,14 @@ export const caseStudies: CaseStudy[] = [
         ],
     },
 ];
+
+/**
+ * Outcome text safe to show publicly: drops internal "[TODO: ...]" notes left in
+ * the data while metrics are pending (hasTodoMetrics).
+ */
+export function publicOutcome(caseStudy: Pick<CaseStudy, 'outcome'>): string {
+    return caseStudy.outcome.replace(/\[TODO:[^\]]*\]\.?\s*/g, '').trim();
+}
 
 export function getCaseStudy(slug: string) {
     return caseStudies.find((c) => c.slug === slug);

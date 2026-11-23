@@ -10,15 +10,28 @@ import NotFound from "./pages/not-found";
 import Services from "./pages/services";
 import Portfolio from "./pages/portfolio";
 import ContactPage from "./pages/contact";
+import About from "./pages/about";
 
 const queryClient = new QueryClient();
 
+// On navigation, scroll to the #section in the URL if there is one (e.g. /#work
+// from another page), otherwise to the top.
 function ScrollToTop() {
-    const { pathname } = useLocation();
+    const { pathname, hash } = useLocation();
 
     useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [pathname]);
+        if (!hash) {
+            window.scrollTo(0, 0);
+            return;
+        }
+        // Wait a frame so the new page's sections are laid out.
+        const frame = requestAnimationFrame(() => {
+            const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+            else window.scrollTo(0, 0);
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [pathname, hash]);
 
     return null;
 }
@@ -40,6 +53,7 @@ export default function App() {
                         <Route path="/" element={<Home />} />
                         <Route path="/services" element={<Services />} />
                         <Route path="/contact" element={<ContactPage />} />
+                        <Route path="/about" element={<About />} />
                         <Route path="/work/:slug" element={<CaseStudy />} />
 
                         {/* Personal Recruiter Portfolio (noindex, unlinked in agency nav) */}

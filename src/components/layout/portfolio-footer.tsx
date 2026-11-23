@@ -1,56 +1,50 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { SignalStripe } from '../ui/eyebrow';
+import { personalProfile } from '../../data/personal-profile';
 
 export function PortfolioFooter() {
+    const degree = personalProfile.education[0];
+    const linkClass = 'inline-flex items-center gap-1 transition-colors hover:text-foreground';
+
     return (
-        <footer className="border-t border-border bg-background py-14">
-            <div className="mx-auto max-w-6xl px-6">
+        <footer className="bg-background">
+            <SignalStripe />
+            <div className="mx-auto max-w-6xl px-6 py-14">
                 <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <p className="font-medium text-foreground">Michael Mills Ngaira</p>
-                        <p className="font-mono text-xs text-muted-foreground mt-1">
-                            AI &amp; RAG Engineer &bull; Nairobi, Kenya &bull; BSc Computer Science (2023)
+                        <p className="font-display text-lg font-extrabold tracking-tight text-foreground">
+                            {personalProfile.name}
+                            <span className="text-lime-deep">.</span>
+                        </p>
+                        <p className="mt-1 font-mono text-xs text-muted-foreground">
+                            {personalProfile.title} &bull; {personalProfile.location}
+                            {degree && <> &bull; {degree.degree}</>}
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-muted-foreground">
-                        <a
-                            href="https://github.com/mikemills254"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-                        >
+                    <div className="flex flex-wrap items-center gap-6 font-mono text-xs text-muted-foreground">
+                        <a href={personalProfile.socials.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
                             GitHub
                             <ArrowUpRight className="h-3 w-3" />
                         </a>
-                        <a
-                            href="https://www.linkedin.com/in/mills-mike/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-                        >
+                        <a href={personalProfile.socials.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
                             LinkedIn
                             <ArrowUpRight className="h-3 w-3" />
                         </a>
-                        <a
-                            href="mailto:mike@mills.co.ke"
-                            className="hover:text-foreground transition-colors"
-                        >
-                            mike@mills.co.ke
+                        <a href={`mailto:${personalProfile.socials.email}`} className={linkClass}>
+                            {personalProfile.socials.email}
                         </a>
-                        <Link
-                            to="/"
-                            className="hover:text-foreground transition-colors underline"
-                        >
-                            mills.co.ke Agency Root
+                        <Link to="/" className={linkClass}>
+                            Mills studio
+                            <ArrowUpRight className="h-3 w-3" />
                         </Link>
                     </div>
                 </div>
 
-                <div className="mt-8 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-muted-foreground gap-2">
-                    <p>&copy; {new Date().getFullYear()} Michael Mills Ngaira. Direct recruiter profile.</p>
-                    <p>noindex &bull; direct link access only</p>
-                </div>
+                <p className="mt-8 border-t border-border/60 pt-6 font-mono text-[11px] text-muted-foreground">
+                    &copy; {new Date().getFullYear()} {personalProfile.name}
+                </p>
             </div>
         </footer>
     );

@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
+import { toneAt } from '../../lib/palette';
 
 interface ArchitectureDiagramProps {
     stages: string[][];
@@ -13,7 +14,7 @@ export function ArchitectureDiagram({ stages }: ArchitectureDiagramProps) {
                         {stage.map((node) => (
                             <div
                                 key={node}
-                                className="border border-border bg-card rounded-sm px-4 py-3 text-xs sm:text-sm font-medium text-center whitespace-nowrap"
+                                className={`rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-center whitespace-nowrap shadow-sm transition-transform hover:-translate-y-0.5 ${toneAt(i).fill}`}
                             >
                                 {node}
                             </div>

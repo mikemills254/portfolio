@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, FileText, Menu, X } from 'lucide-react';
+import { Download, FileText, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { toneAt } from '../../lib/palette';
+import { personalProfile } from '../../data/personal-profile';
 
+// Same order as the sections on the page
 const NAV_LINKS = [
     { label: 'Overview', href: '#overview' },
-    { label: 'Stack', href: '#stack' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Engineering Projects', href: '#projects' },
+    { label: 'Products', href: '#products' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Stack', href: '#stack' },
     { label: 'Education', href: '#education' },
 ];
 
@@ -34,23 +37,7 @@ export function PortfolioNavbar() {
     };
 
     return (
-        <header className="fixed inset-x-0 top-0 z-50 flex flex-col items-center px-4 pt-3">
-            {/* Top Backlink Bar */}
-            <div className="w-full max-w-6xl pb-2 flex justify-between items-center text-xs font-mono text-muted-foreground">
-                <Link
-                    to="/"
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-                >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                    <span>Founder of <strong>mills.co.ke</strong> (Agency Studio)</span>
-                </Link>
-
-                <div className="hidden sm:flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    <span>Direct Hiring Candidate View</span>
-                </div>
-            </div>
-
+        <header className="fixed inset-x-0 top-0 z-50 flex flex-col items-center px-4 pt-4">
             {/* Main Personal Nav */}
             <nav
                 className={`relative flex w-full max-w-6xl items-center justify-between rounded-full px-5 py-2.5 transition-all duration-300 md:px-6 ${
@@ -62,21 +49,22 @@ export function PortfolioNavbar() {
             >
                 {/* Brand / Identity */}
                 <a href="#overview" className="flex items-baseline gap-2">
-                    <span className="text-base font-semibold tracking-tight">Michael Mills Ngaira</span>
+                    <span className="font-display text-lg font-extrabold tracking-tight">Michael Mills Ngaira<span className="text-lime-deep">.</span></span>
                     <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground hidden sm:inline">
-                        AI &amp; RAG Engineer
+                        {personalProfile.title}
                     </span>
                 </a>
 
                 {/* Nav Links */}
                 <div className="hidden items-center gap-6 lg:flex">
-                    {NAV_LINKS.map((link) => (
+                    {NAV_LINKS.map((link, i) => (
                         <a
                             key={link.label}
                             href={link.href}
                             onClick={(e) => scrollToSection(e, link.href)}
-                            className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                            className="group/link inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                         >
+                            <span className={`h-1.5 w-1.5 rounded-full transition-transform group-hover/link:scale-150 ${toneAt(i, 3).dot}`} aria-hidden="true" />
                             {link.label}
                         </a>
                     ))}
@@ -89,7 +77,7 @@ export function PortfolioNavbar() {
                         download="Michael_Mills_Ngaira_CV.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                        className="lift inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground [--lift-glow:var(--lime-deep)]"
                     >
                         <FileText className="h-3.5 w-3.5" />
                         <span>Download CV</span>
