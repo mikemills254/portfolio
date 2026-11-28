@@ -1,35 +1,65 @@
 import { Seo } from '../components/seo';
-import Contact from '../sections/contact';
-import Engagement from '../sections/engagement';
-import Expertise from '../sections/expertise';
-import FaqSection from '../sections/faq';
+import { AgencyLayout } from '../components/layout/agency-layout';
 import Hero from '../sections/hero';
-import Footer from '../components/ui/footer';
-import Navbar from '../components/ui/navbar';
-import Work from '@/sections/work';
+import { ServicesOverview } from '../sections/services-overview';
+import Work from '../sections/work';
+import { ProcessSection } from '../sections/process';
+import Engagement from '../sections/engagement';
+import FaqSection from '../sections/faq';
+import Contact from '../sections/contact';
 
 export default function Home() {
     return (
         <>
             <Seo
-                title="Mills | AI & RAG Systems Engineering Studio — Nairobi, Kenya"
-                description="AI & RAG engineer based in Nairobi, Kenya, building production Retrieval-Augmented Generation pipelines, LLM integrations, and full-stack systems for teams across East Africa and remote."
+                title="Mills | Software, Mobile App & AI Development Studio — Nairobi, Kenya"
+                description="Software development studio in Nairobi, Kenya. We build native iOS and Android apps with React Native, web platforms and business systems, and specialize in production AI & RAG systems for East African SMEs and international clients."
                 canonical="https://mills.co.ke/"
-            />
-            <main className="min-h-dvh w-full flex flex-col relative" data-testid="page-home">
-                <Navbar />
+            >
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Organization',
+                        name: 'Mills',
+                        url: 'https://mills.co.ke',
+                        logo: 'https://mills.co.ke/logo.svg',
+                        description:
+                            'AI & RAG systems engineering studio specializing in production Retrieval-Augmented Generation, agentic pipelines, and full-stack web applications.',
+                        address: {
+                            '@type': 'PostalAddress',
+                            addressLocality: 'Nairobi',
+                            addressCountry: 'KE',
+                        },
+                        sameAs: [
+                            'https://www.linkedin.com/in/mills-mike/',
+                            'https://github.com/mikemills254',
+                        ],
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        serviceType: 'AI & RAG Systems Engineering',
+                        provider: {
+                            '@type': 'Organization',
+                            name: 'Mills',
+                            url: 'https://mills.co.ke',
+                        },
+                        areaServed: ['KE', 'Global'],
+                    })}
+                </script>
+            </Seo>
 
-                <div className="grow">
-                    <Hero />
-                    <Work />
-                    <Expertise />
-                    <Engagement />
-                    <FaqSection />
-                    <Contact />
-                </div>
-
-                <Footer />
-            </main>
+            <AgencyLayout>
+                <Hero />
+                <ServicesOverview />
+                <Work />
+                <ProcessSection />
+                <Engagement />
+                <FaqSection />
+                <Contact />
+            </AgencyLayout>
         </>
     );
 }

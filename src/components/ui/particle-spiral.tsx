@@ -1,152 +1,181 @@
+import { useEffect, useRef } from 'react'
+
 // Deterministic phyllotaxis particle field — the hero's signature swirl.
-// Grouped into concentric rings that rotate at different speeds/directions for a parallax vortex.
+// Concentric rings rotate at different speeds/directions for a parallax vortex,
+// dots take the Signal palette colours, and the field scatters away from the cursor.
 const GOLDEN_ANGLE = 137.5077640500378 * (Math.PI / 180)
-const COUNT = 1100 // Increased to make the particle density richer
-const SCALE = 12.5  // Adjusted to expand the coverage area naturally
+const COUNT = 1100
+
+// Coral, ultramarine, sunflower, deep lime, ink (matches --coral etc. in index.css)
+const DEFAULT_COLORS = ['#FF6B4A', '#3D5AFE', '#FFC93C', '#8CCB2E', '#1F2A25']
 
 type Dot = {
-    x: number
-    y: number
+    r: number // normalised radius (sqrt of index)
+    theta: number
     size: number
-    opacity: number
-    rot: number
-    r: number // radius to determine layer grouping
+    alpha: number
+    color: string
+    speed: number // ring rotation speed, sign = direction
+    ox: number // current cursor displacement
+    oy: number
 }
 
-function buildDots(): Dot[] {
+function buildDots(colors: string[]): Dot[] {
     const dots: Dot[] = []
+    const maxR = Math.sqrt(COUNT)
     for (let i = 0; i < COUNT; i++) {
-        const r = SCALE * Math.sqrt(i)
-        const theta = i * GOLDEN_ANGLE
-        const x = r * Math.cos(theta)
-        const y = r * Math.sin(theta)
-        // Fade + shrink toward the dense center, keep the outer ring sparse-looking.
+        const r = Math.sqrt(i)
         const t = i / COUNT
-        const size = 0.8 + ((i * 37) % 5) * 0.6 * (0.3 + t)
-        const opacity = 0.05 + t * 0.55
-        const rot = (i * 63) % 90
-        dots.push({ x, y, size, opacity, rot, r })
+        const ring = r / maxR
+        // Same 4-layer parallax as before: inner fast cw, then ccw, cw, slow ccw
+        const speed = ring < 0.3 ? 1 : ring < 0.62 ? -0.58 : ring < 0.94 ? 0.36 : -0.25
+        dots.push({
+            r,
+            theta: i * GOLDEN_ANGLE,
+            size: 0.8 + ((i * 37) % 5) * 0.45 * (0.3 + t),
+            alpha: 0.1 + t * 0.6,
+            color: colors[i % colors.length],
+            speed,
+            ox: 0,
+            oy: 0,
+        })
     }
     return dots
 }
 
-const DOTS = buildDots()
+function rgba(hex: string, a: number) {
+    const n = parseInt(hex.slice(1), 16)
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`
+}
 
-// Group dots into 4 concentric layers based on radius
-const layer1 = DOTS.filter((d) => d.r < 100)
-const layer2 = DOTS.filter((d) => d.r >= 100 && d.r < 210)
-const layer3 = DOTS.filter((d) => d.r >= 210 && d.r < 320)
-const layer4 = DOTS.filter((d) => d.r >= 320)
+interface ParticleSpiralProps {
+    className?: string
+    colors?: string[]
+}
 
-export function ParticleSpiral({ className }: { className?: string }) {
+export function ParticleSpiral({ className, colors = DEFAULT_COLORS }: ParticleSpiralProps) {
+    const canvasRef = useRef<HTMLCanvasElement>(null)
+
+    useEffect(() => {
+        const canvas = canvasRef.current
+        const ctx = canvas?.getContext('2d')
+        if (!canvas || !ctx) return
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const dots = buildDots(colors)
+        const pointer = { x: 0, y: 0, active: false }
+        let width = 0
+        let height = 0
+        let dpr = 1
+        let scale = 1
+        let angle = 0
+        let visible = true
+        let frame = 0
+
+        const resize = () => {
+            const rect = canvas.getBoundingClientRect()
+            dpr = Math.min(window.devicePixelRatio || 1, 2)
+            width = rect.width
+            height = rect.height
+            canvas.width = Math.round(width * dpr)
+            canvas.height = Math.round(height * dpr)
+            scale = ((Math.min(width, height) / 2) * 0.95) / Math.sqrt(COUNT)
+            draw()
+        }
+
+        const draw = () => {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+            ctx.clearRect(0, 0, width, height)
+            const cx = width / 2
+            const cy = height / 2
+            const radius = Math.min(width, height) * 0.14
+            let settling = false
+
+            for (const d of dots) {
+                const a = d.theta + angle * d.speed
+                const x = cx + Math.cos(a) * d.r * scale
+                const y = cy + Math.sin(a) * d.r * scale
+
+                let tx = 0
+                let ty = 0
+                if (pointer.active) {
+                    const dx = x - pointer.x
+                    const dy = y - pointer.y
+                    const dist = Math.hypot(dx, dy)
+                    if (dist < radius && dist > 0.01) {
+                        const push = (radius - dist) / radius
+                        tx = (dx / dist) * push * radius * 0.7
+                        ty = (dy / dist) * push * radius * 0.7
+                    }
+                }
+                d.ox += (tx - d.ox) * 0.12
+                d.oy += (ty - d.oy) * 0.12
+                if (Math.abs(d.ox - tx) > 0.1 || Math.abs(d.oy - ty) > 0.1) settling = true
+
+                const lift = Math.min(1, Math.hypot(d.ox, d.oy) / 24)
+                ctx.fillStyle = rgba(d.color, Math.min(1, d.alpha + lift * 0.35))
+                ctx.beginPath()
+                ctx.arc(x + d.ox, y + d.oy, d.size * (1 + lift * 1.2), 0, Math.PI * 2)
+                ctx.fill()
+            }
+            return settling
+        }
+
+        const loop = () => {
+            frame = 0
+            if (!visible) return
+            if (!reduceMotion) angle += 0.0011
+            const settling = draw()
+            // With reduced motion, only animate while dots are moving after the cursor.
+            if (!reduceMotion || settling || pointer.active) frame = requestAnimationFrame(loop)
+        }
+        const start = () => {
+            if (!frame) frame = requestAnimationFrame(loop)
+        }
+
+        // The canvas sits behind the hero content with pointer-events: none,
+        // so track the pointer on the window and map it into canvas space.
+        const onPointerMove = (e: PointerEvent) => {
+            const rect = canvas.getBoundingClientRect()
+            const x = e.clientX - rect.left
+            const y = e.clientY - rect.top
+            const inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height
+            if (!inside && !pointer.active) return
+            pointer.x = x
+            pointer.y = y
+            pointer.active = inside
+            start()
+        }
+        const onPointerLeave = () => {
+            pointer.active = false
+            start()
+        }
+
+        const resizeObserver = new ResizeObserver(resize)
+        resizeObserver.observe(canvas)
+        const intersectionObserver = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting
+            if (visible) start()
+        })
+        intersectionObserver.observe(canvas)
+        window.addEventListener('pointermove', onPointerMove, { passive: true })
+        document.documentElement.addEventListener('pointerleave', onPointerLeave)
+
+        resize()
+        start()
+
+        return () => {
+            cancelAnimationFrame(frame)
+            resizeObserver.disconnect()
+            intersectionObserver.disconnect()
+            window.removeEventListener('pointermove', onPointerMove)
+            document.documentElement.removeEventListener('pointerleave', onPointerLeave)
+        }
+    }, [colors])
+
     return (
         <div className={className} aria-hidden="true">
-            <svg
-                viewBox="-450 -450 900 900"
-                className="h-full w-full overflow-visible"
-                preserveAspectRatio="xMidYMid meet"
-            >
-                {/* SVG Style sheet containing performance-optimized animations rotating around coordinate (0,0) */}
-                <style dangerouslySetInnerHTML={{ __html: `
-                    @keyframes spin-cw-fast {
-                        0% { transform: rotate(0deg); }
-                        100% { transform: rotate(360deg); }
-                    }
-                    @keyframes spin-ccw-medium {
-                        0% { transform: rotate(0deg); }
-                        100% { transform: rotate(-360deg); }
-                    }
-                    @keyframes spin-cw-slow {
-                        0% { transform: rotate(0deg); }
-                        100% { transform: rotate(360deg); }
-                    }
-                    @keyframes spin-ccw-sluggish {
-                        0% { transform: rotate(0deg); }
-                        100% { transform: rotate(-360deg); }
-                    }
-
-                    .spiral-layer-1 {
-                        animation: spin-cw-fast 40s linear infinite;
-                        transform-origin: 0px 0px;
-                    }
-                    .spiral-layer-2 {
-                        animation: spin-ccw-medium 70s linear infinite;
-                        transform-origin: 0px 0px;
-                    }
-                    .spiral-layer-3 {
-                        animation: spin-cw-slow 110s linear infinite;
-                        transform-origin: 0px 0px;
-                    }
-                    .spiral-layer-4 {
-                        animation: spin-ccw-sluggish 160s linear infinite;
-                        transform-origin: 0px 0px;
-                    }
-                `}} />
-
-                {/* Layer 1 (Innermost) */}
-                <g className="spiral-layer-1">
-                    {layer1.map((d, i) => (
-                        <rect
-                            key={`l1-${i}`}
-                            x={d.x - d.size / 2}
-                            y={d.y - d.size / 2}
-                            width={d.size}
-                            height={d.size}
-                            fill="currentColor"
-                            opacity={d.opacity}
-                            transform={`rotate(${d.rot} ${d.x} ${d.y})`}
-                        />
-                    ))}
-                </g>
-
-                {/* Layer 2 */}
-                <g className="spiral-layer-2">
-                    {layer2.map((d, i) => (
-                        <rect
-                            key={`l2-${i}`}
-                            x={d.x - d.size / 2}
-                            y={d.y - d.size / 2}
-                            width={d.size}
-                            height={d.size}
-                            fill="currentColor"
-                            opacity={d.opacity}
-                            transform={`rotate(${d.rot} ${d.x} ${d.y})`}
-                        />
-                    ))}
-                </g>
-
-                {/* Layer 3 */}
-                <g className="spiral-layer-3">
-                    {layer3.map((d, i) => (
-                        <rect
-                            key={`l3-${i}`}
-                            x={d.x - d.size / 2}
-                            y={d.y - d.size / 2}
-                            width={d.size}
-                            height={d.size}
-                            fill="currentColor"
-                            opacity={d.opacity}
-                            transform={`rotate(${d.rot} ${d.x} ${d.y})`}
-                        />
-                    ))}
-                </g>
-
-                {/* Layer 4 (Outermost) */}
-                <g className="spiral-layer-4">
-                    {layer4.map((d, i) => (
-                        <rect
-                            key={`l4-${i}`}
-                            x={d.x - d.size / 2}
-                            y={d.y - d.size / 2}
-                            width={d.size}
-                            height={d.size}
-                            fill="currentColor"
-                            opacity={d.opacity}
-                            transform={`rotate(${d.rot} ${d.x} ${d.y})`}
-                        />
-                    ))}
-                </g>
-            </svg>
+            <canvas ref={canvasRef} className="block h-full w-full" />
         </div>
     )
 }

@@ -42,7 +42,7 @@ export default function Expertise() {
                     </span>
                 </div>
                 <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                    <h2 className="max-w-2xl text-balance text-4xl font-medium leading-[1.02] tracking-tight md:text-6xl">
+                    <h2 className="max-w-2xl text-balance font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] md:text-6xl">
                         From prototype
                         <br />
                         to production.

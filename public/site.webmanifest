@@ -1,5 +1,5 @@
 {
-  "name": "Mills | AI & RAG Systems Engineering Studio",
+  "name": "Mills | Software & AI Studio",
   "short_name": "Mills",
   "theme_color": "#2A3731",
   "background_color": "#ffffff",
@@ -9,6 +9,11 @@
       "src": "/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ]
 }

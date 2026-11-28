@@ -17,6 +17,12 @@ declare module 'react-icons/si' {
     export const SiPostgresql: IconType;
     export const SiPwa: IconType;
     export const SiReact: IconType;
+    export const SiNextdotjs: IconType;
+    export const SiNestjs: IconType;
+    export const SiPrisma: IconType;
+    export const SiRedis: IconType;
+    export const SiTailwindcss: IconType;
+    export const SiVite: IconType;
 }
 declare module 'react-icons/tb' {
     import { IconType } from 'react-icons';

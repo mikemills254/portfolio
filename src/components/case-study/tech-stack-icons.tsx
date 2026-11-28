@@ -17,7 +17,7 @@ export function TechStackIcons({ stack, size = 'sm' }: TechStackIconsProps) {
                     <div
                         key={name}
                         title={name}
-                        className={`${box} rounded-sm border border-border bg-secondary/40 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors`}
+                        className={`${box} rounded-xl border border-border bg-card flex items-center justify-center text-muted-foreground hover:-translate-y-0.5 hover:border-ultramarine hover:text-ultramarine transition-all`}
                     >
                         {Icon ? <Icon size={iconSize} /> : <span className="text-[10px] font-semibold">{name.slice(0, 2)}</span>}
                         <span className="sr-only">{name}</span>

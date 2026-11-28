@@ -1,0 +1,15 @@
+# Permanent 301 Redirects for Legacy / Alternate URLs
+/case-studies/:slug  /work/:slug  301
+/case-study/:slug    /work/:slug  301
+/projects/:slug      /work/:slug  301
+/cv                  /cv-michael-mills.pdf  302
+/resume              /cv-michael-mills.pdf  302
+
+# Retired case studies
+/work/artwood-furniture  /#work  301
+/work/londry             /#work  301
+/work/trackr             /#work  301
+/work/frontier-containers /#work  301
+
+# SPA fallback: prerendered pages are served as files; anything else gets the app shell
+/*  /app-shell.html  200

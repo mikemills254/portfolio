@@ -12,9 +12,20 @@ export default defineConfig({
     tailwindcss(),
     Sitemap({
       hostname: 'https://mills.co.ke',
+      exclude: ['/portfolio'],
+      // /portfolio stays out of the sitemap and carries a noindex tag. It is not
+      // disallowed here: that would stop Google reading the noindex and stop
+      // LinkedIn and other preview bots from fetching it when the link is shared.
+      robots: [
+        {
+          userAgent: '*',
+          allow: '/',
+        },
+      ],
       dynamicRoutes: [
         '/services',
-        '/portfolio',
+        '/contact',
+        '/about',
         ...caseStudies.map((c) => `/work/${c.slug}`),
       ],
     })

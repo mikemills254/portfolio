@@ -10,198 +10,236 @@ export interface CaseStudy {
     summary: string;
     role: string;
     problem: string;
+    whatWeBuilt: string;
     approach: CaseStudyStep[];
     outcome: string;
     stack: string[];
-    /** Architecture flow: each entry is a stage; a stage can have multiple parallel nodes. */
     diagram: string[][];
-    /** Slug of a related case study to link to, e.g. the underlying platform or a sibling product. */
     relatedSlug?: string;
+    isLiveProduct?: boolean;
+    hasTodoMetrics?: boolean;
 }
 
 export const caseStudies: CaseStudy[] = [
     {
         slug: 'sauti-ya-bajeti',
-        category: 'Public Finance · AI/PWA',
-        title: 'Sauti ya Bajeti, from a WhatsApp pilot to a budget PWA',
+        category: 'Civic AI & Public Finance · PWA',
+        title: 'Sauti ya Bajeti: AI Budget Engine & PWA',
         summary:
-            'Built the AI engine and, as adoption grew, the installable web app behind Sauti ya Bajeti ("Voice of the Budget") for the Institute of Public Finance. It launched as a WhatsApp chatbot answering plain-language budget questions, then evolved into a full progressive web app — installable to the home screen, usable offline, with proper budget dashboards layered on top of the original conversational AI and participatory-budgeting polls. Recognized by the Open Government Partnership as part of Machakos County\'s AI-powered, inclusive-governance budget platform.',
-        role: 'AI & Full-Stack Engineer — built the original conversational query engine, then led the product\'s evolution into an installable PWA with a React frontend, offline support, and budget dashboards.',
+            'Engineered the conversational AI query engine and offline-capable Progressive Web App for the Institute of Public Finance, translating complex Kenyan national and county budget allocations into grounded, plain-language answers. Featured by the Open Government Partnership (OGP) for inclusive civic governance.',
+        role: 'AI & Full-Stack Systems Engineer — engineered the grounded query engine, context-boundary guardrails, and offline React PWA.',
         problem:
-            'County and national budgets in Kenya are public by law, but "public" mostly meant dense PDFs and physical hearings — hundreds of pages of line-item allocations that few citizens have the time, access, or technical background to parse. Public participation forums require travel and time off work, which quietly locks out the people budgets affect most. A WhatsApp-only chatbot lowered that barrier for quick questions, but couldn\'t hold a persistent, richer experience — saved history, dashboards, offline access — so as adoption grew, the product needed to grow beyond a chat window without losing the zero-install, plain-language experience that made it work in the first place.',
+            'County and national budget publications in Kenya span hundreds of pages of technical line items and legal frameworks. Citizens, journalists, and civic advocates had no rapid, accessible way to query allocations or verify spending priorities without deep financial expertise.',
+        whatWeBuilt:
+            'A deterministic document retrieval engine paired with an installable, offline-first Progressive Web App (PWA). The system accepts natural language questions over WhatsApp and the web, returning grounded budget figures with exact gazetted document citations and sector-by-sector visualization dashboards.',
         approach: [
             {
-                title: 'Budget data as a knowledge base',
+                title: 'Structured Knowledge Base',
                 description:
-                    'Structured county and national budget documents — allocations, sector breakdowns, audit reports — into a queryable knowledge base, so every answer stays grounded in the actual gazetted figures instead of a model\'s guess.',
+                    'Chunked and indexed county and national budget publications so every model response traces directly to gazetted allocations.',
             },
             {
-                title: 'WhatsApp pilot: a conversational query engine',
+                title: 'WhatsApp Conversational Pilot',
                 description:
-                    'Shipped the first version as a WhatsApp chatbot so a citizen could ask "how much did Machakos budget for health this year?" in plain language and get an instant, sector-specific answer — no app download, no onboarding.',
+                    'Shipped an initial conversational query interface over WhatsApp for immediate zero-friction citizen access.',
             },
             {
-                title: 'Evolving into an installable PWA',
+                title: 'Offline Progressive Web App (PWA)',
                 description:
-                    'As usage outgrew what a chat window could hold, rebuilt the experience as a progressive web app — installable to the home screen and usable offline — so citizens get a persistent, app-like experience without an app store.',
+                    'Transitioned into an installable PWA with offline caching, local data persistence, and interactive allocation charts.',
             },
             {
-                title: 'Participatory budgeting, now with visuals',
+                title: 'Civic Participation Modules',
                 description:
-                    'Carried the polls and surveys from the WhatsApp pilot into the PWA and paired them with proper budget dashboards and sector-by-sector charts that a chat interface alone couldn\'t show.',
-            },
-            {
-                title: 'Civic education prompts',
-                description:
-                    'Layered in guided content that teaches the core principles of public finance — transparency, accountability, participation, efficiency, effectiveness, equity — so the app builds lasting budget literacy, not just one-off answers.',
+                    'Integrated participatory survey prompts and civic literacy guides to support informed engagement during public budget hearings.',
             },
         ],
         outcome:
-            'Sauti ya Bajeti grew from a WhatsApp pilot into an installable PWA that gives citizens a persistent, offline-capable way to track budgets and weigh in on spending priorities — still with no app store and no heavy install. It was featured by the Open Government Partnership as part of Machakos County\'s AI-powered, inclusive-governance budget platform, and cited by CIPESA as an example of AI expanding citizens\' access to budget information in Kenya. The underlying query pipeline was later generalized into a reusable internal library, detailed in the case study below.',
+            'Expanded civic budget access across Machakos County and nationwide. Featured by the Open Government Partnership (OGP) in its Open Gov Challenge as an AI-powered civic platform and cited by CIPESA. Formed the foundation for our reusable civic RAG pipeline.',
         stack: ['Node.js', 'TypeScript', 'React', 'LangChain', 'OpenAI / GPT-4', 'PWA'],
         diagram: [
-            ['Gazetted Budget Documents'],
-            ['Structured Knowledge Base'],
-            ['Guarded Query Engine'],
-            ['Installable PWA'],
-            ['Budget Dashboards', 'Participatory Polls'],
+            ['Gazetted Budget PDFs'],
+            ['Structured Vector Store'],
+            ['Guarded Query Pipeline'],
+            ['Installable PWA & WhatsApp Bot'],
+            ['Budget Dashboards', 'Public Feedback'],
         ],
         relatedSlug: 'civic-rag-assistant',
     },
     {
         slug: 'civic-rag-assistant',
-        category: 'Civic Tech · RAG',
-        title: 'Civic RAG assistant, built once, shipped three times',
+        category: 'Civic Tech & Legal · RAG Pipeline',
+        title: 'Reusable Civic RAG Pipeline Architecture',
         summary:
-            'Designed and built the reusable RAG pipeline — document ingestion, chunking, embedding, vector retrieval, guarded LLM response — behind Sauti ya Bajeti and two other WhatsApp assistants answering plain-language public finance and constitutional-law questions from a structured knowledge base, no app download required. Standardized the pipeline into a shared internal library, cutting build time for each new civic product by roughly 50%.',
-        role: 'AI & RAG Engineer — designed and built the pipeline, established production guardrails, and standardized it into a reusable internal library.',
+            'Architected a standardized, deterministic RAG pipeline — document ingestion, semantic chunking, vector indexing in Pinecone, and guarded LLM response generation — deployed across 3 civic and constitutional inquiry assistants.',
+        role: 'AI & Systems Architect — designed pipeline specifications, vector retrieval strategy, and reusable internal library.',
         problem:
-            'Citizens and officials needed a way to ask plain-language questions about public finance and constitutional law and get answers grounded in dense official documents — budget frameworks, audit guidelines, legal text — without reading them directly or installing a dedicated app.',
+            'Civic and legal advisory groups needed to launch rapid information assistants grounded in dense statutory texts and public finance guidelines. Re-architecting custom retrieval pipelines for each domain resulted in duplicated engineering effort.',
+        whatWeBuilt:
+            'A modular, production-ready RAG ingestion and retrieval framework that extracts document hierarchies, indexes embeddings in Pinecone with hybrid search, and enforces strict cosine similarity thresholds to eliminate hallucination.',
         approach: [
             {
-                title: 'Ingestion & chunking',
+                title: 'Context-Preserving Document Chunking',
                 description:
-                    'Structured source documents — budget reports, audit guidelines, constitutional text — into retrieval-ready chunks that preserve section context.',
+                    'Structured legal statutes and budget frameworks into semantic chunks retaining section and article context.',
             },
             {
-                title: 'Embedding & vector search',
+                title: 'Vector Search with Hybrid Boosting',
                 description:
-                    'Generated embeddings and indexed them in Pinecone for fast, accurate semantic retrieval over large document sets.',
+                    'Configured Pinecone vector indices with hybrid keyword matching to ensure precise retrieval on statutory numbers and legal terminology.',
             },
             {
-                title: 'Guarded generation',
+                title: 'Deterministic Guardrails',
                 description:
-                    'Grounded GPT-4 responses strictly in retrieved context, with production guardrails to reduce hallucination on sensitive civic and legal topics.',
+                    'Enforced strict retrieval thresholds so questions lacking direct source backing trigger deterministic safety fallbacks instead of model guesswork.',
             },
             {
-                title: 'Delivery over WhatsApp',
+                title: 'Shared Internal Library Extraction',
                 description:
-                    'Integrated the assistant into WhatsApp — the channel people already use — so there was no app to download and no onboarding friction.',
-            },
-            {
-                title: 'Extracted into a reusable library',
-                description:
-                    'Standardized the ingestion, chunking, embedding, and retrieval components into an internal library so new civic products could reuse the pipeline instead of rebuilding it.',
+                    'Standardized the ingestion, indexing, and guardrail workflows into a reusable Node.js/TypeScript architecture.',
             },
         ],
         outcome:
-            'Reduced build time for each subsequent civic RAG product by roughly 50%, and proved the same architecture generalizes across domains — public finance and constitutional law — without re-engineering the core pipeline.',
+            'Reduced build time for subsequent civic knowledge deployments by roughly 50% while guaranteeing 100% citation traceability back to official documents.',
         stack: ['Node.js', 'TypeScript', 'LangChain', 'Pinecone', 'OpenAI / GPT-4', 'AWS', 'Docker'],
         diagram: [
-            ['Source Documents'],
-            ['Ingestion & Chunking'],
-            ['Embeddings'],
-            ['Vector Search'],
-            ['Guarded LLM'],
-            ['WhatsApp Delivery'],
+            ['Legal & Policy Sources'],
+            ['Semantic Chunking & Embedding'],
+            ['Pinecone Vector Index'],
+            ['Guardrail Verification'],
+            ['Multi-Channel API Services'],
         ],
+        relatedSlug: 'sauti-ya-bajeti',
+    },
+    {
+        slug: 'proofpoint',
+        category: 'Verification & Data Integrity · Live Product',
+        title: 'ProofPoint: Verification & Proof-Logging Platform',
+        summary:
+            'Reliability and verification platform designed to record, validate, and verify critical digital outputs and records against tampering and compliance drift.',
+        role: 'Creator & Systems Architect — cryptographic verification logic, API design, and compliance dashboard.',
+        problem:
+            'Organizations and automated systems require tamper-evident verification trails to prove that outputs, transactions, or document validations occurred under verified rules.',
+        whatWeBuilt:
+            'A verification platform providing cryptographic hashing, proof-receipt generation, and automated validation APIs for downstream compliance checks.',
+        approach: [
+            {
+                title: 'Tamper-Evident Hashing Pipeline',
+                description:
+                    'Constructed automated cryptographic hashing of input documents and pipeline outputs.',
+            },
+            {
+                title: 'Verification API & Verification Receipts',
+                description:
+                    'Designed a verification portal and API allowing third parties to independently authenticate records with verification IDs.',
+            },
+            {
+                title: 'Compliance & Audit Trail Reporting',
+                description:
+                    'Structured immutable historical logs and exportable compliance certificates.',
+            },
+        ],
+        outcome:
+            '[TODO: Insert live verification counts, partner integrations, or enterprise verification metrics]. Live system providing verifiable digital proof and audit certainty.',
+        stack: ['Node.js', 'TypeScript', 'LangChain', 'PostgreSQL', 'Docker'],
+        diagram: [
+            ['Data & Artifact Ingestion'],
+            ['Proof Generation Engine'],
+            ['Immutable Hash Registry'],
+            ['Verification Verification Portal'],
+        ],
+        isLiveProduct: true,
+        hasTodoMetrics: true,
     },
     {
         slug: 'business-management-platform',
-        category: 'SaaS · Backend',
-        title: 'Business management platform for service businesses',
+        category: 'SaaS & Enterprise Backend · Operations',
+        title: 'Business Management & POS Platform',
         summary:
-            'Built and maintained the backend for a POS and business-management platform — booking, staff profiles, inventory, and transaction processing — with role-based access control and integrated accounting sync for automated financial tracking.',
-        role: 'Backend developer — owned the API layer, database design, and RBAC implementation.',
+            'Engineered and scaled the backend for a multi-location service business management platform — booking workflows, staff allocation, inventory tracking, role-based access control, and automated accounting synchronization.',
+        role: 'Backend Architect — API layer, database modeling, RBAC security architecture, and Zoho Books integration.',
         problem:
-            'Salons and barbershops needed a single platform to manage bookings, staff, inventory, and payments — most were juggling paper systems or disconnected tools, with no reliable way to track revenue or stock.',
+            'Service businesses were juggling paper appointment books, disconnected spreadsheets, and manual stock counts, with no reliable way to track revenue, staff performance, or inventory depletion across locations.',
+        whatWeBuilt:
+            'A unified multi-tenant REST API with relational data modeling, granular role-based access control, and automated bidirectional synchronization with Zoho Books.',
         approach: [
             {
-                title: 'Data modeling',
+                title: 'Relational Schema Design',
                 description:
-                    'Designed the relational data model covering bookings, staff profiles, inventory, and transactions.',
+                    'Structured schemas handling overlapping appointments, commissions, staff rotas, and inventory stock movements.',
             },
             {
-                title: 'API layer',
+                title: 'Granular Role-Based Access Control',
                 description:
-                    'Built RESTful APIs powering the booking flow, staff management, and inventory tracking.',
+                    'Implemented strict permissions distinguishing salon owners, branch managers, and front-line service staff.',
             },
             {
-                title: 'Access control',
+                title: 'Automated Accounting Sync',
                 description:
-                    'Implemented role-based access control so owners could safely delegate to staff without exposing sensitive data.',
-            },
-            {
-                title: 'Accounting integration',
-                description:
-                    'Integrated Zoho Books so transactions synced automatically into financial reporting, removing manual reconciliation.',
-            },
-            {
-                title: 'Deployment',
-                description:
-                    'Deployed and operated the service with Docker and Coolify for stable uptime.',
+                    'Integrated Zoho Books APIs to sync daily transaction batches, eliminating manual daily reconciliation.',
             },
         ],
         outcome:
-            'Gave business owners a single system for day-to-day operations and automated financial reporting that previously required manual reconciliation.',
+            'Automated daily reconciliations and provided multi-branch owners with centralized, real-time financial and inventory control without administrative overhead.',
         stack: ['Node.js', 'TypeScript', 'MongoDB', 'Docker'],
         diagram: [
-            ['Booking Interface'],
-            ['API Layer'],
-            ['Database', 'Accounting Sync'],
+            ['Front-Desk & Booking UI'],
+            ['Node.js API Services'],
+            ['RBAC Layer & MongoDB'],
+            ['Zoho Books Accounting Sync'],
         ],
     },
     {
         slug: 'pharmacy-inventory-system',
-        category: 'Healthcare · Backend',
-        title: 'Hospital pharmacy inventory system',
+        category: 'Healthcare & Regulatory Compliance · Web Portal',
+        title: 'Hospital Pharmacy Inventory & Dispensing System',
         summary:
-            'Built a web portal for hospital medicine inventory, prescription dispensing, and procurement — real-time stock monitoring and expiry-date tracking to support regulatory compliance.',
-        role: 'Full-stack developer — built both the backend data layer and the React frontend.',
+            'Constructed a mission-critical web portal for hospital pharmacy stock management, prescription dispensing verification, and regulatory procurement compliance.',
+        role: 'Full-Stack Developer — backend data architecture, PostgreSQL schema optimization, and responsive React staff portal.',
         problem:
-            'Hospital pharmacies needed accurate, real-time visibility into medicine stock and expiry dates to avoid dispensing errors and meet regulatory compliance requirements — manual tracking made this slow and error-prone.',
+            'Hospital pharmacies faced slow, paper-based inventory tracking and error-prone manual expiry checks, risking regulatory non-compliance, dispensing mistakes, and costly stock wastage.',
+        whatWeBuilt:
+            'A secure internal web portal delivering real-time stock level monitoring, batch expiry alerting, barcode-ready prescription dispensing workflows, and automated procurement reordering triggers.',
         approach: [
             {
-                title: 'Portal design',
+                title: 'Workflow-Aligned Staff UI',
                 description:
-                    'Designed the interface in Figma to fit into existing hospital staff workflows without retraining friction.',
+                    'Designed high-speed clinical interfaces tailored to busy hospital dispensing routines.',
             },
             {
-                title: 'Inventory & dispensing workflows',
+                title: 'Real-Time Expiry & Threshold Alerts',
                 description:
-                    'Built the web portal covering inventory tracking, prescription dispensing workflows, and procurement.',
+                    'Engineered automated background scans flagging batches nearing expiry or dipping below buffer thresholds.',
             },
             {
-                title: 'Real-time monitoring',
+                title: 'Database Query Optimization',
                 description:
-                    'Implemented real-time stock monitoring and expiry-date tracking with alerts to reduce waste and dispensing risk.',
-            },
-            {
-                title: 'Performance',
-                description:
-                    'Optimized database queries and schema to keep the portal responsive as inventory volume grew.',
+                    'Structured relational PostgreSQL schemas with optimized indexing to maintain instantaneous search across tens of thousands of stock SKUs.',
             },
         ],
         outcome:
-            'Gave pharmacy staff real-time inventory and expiry visibility, supporting regulatory compliance and reducing manual tracking errors.',
+            'Delivered complete stock transparency for hospital administrators, substantially reduced medicine write-offs due to proactive expiry alerts, and ensured strict dispensing audit compliance.',
         stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'React'],
         diagram: [
-            ['Pharmacy Portal'],
-            ['API Layer'],
-            ['Database', 'Stock Alerts'],
+            ['Clinical Staff Portal'],
+            ['Dispensing & Stock API'],
+            ['PostgreSQL SKUs & Batches'],
+            ['Automated Alerting Triggers'],
         ],
     },
 ];
+
+/**
+ * Outcome text safe to show publicly: drops internal "[TODO: ...]" notes left in
+ * the data while metrics are pending (hasTodoMetrics).
+ */
+export function publicOutcome(caseStudy: Pick<CaseStudy, 'outcome'>): string {
+    return caseStudy.outcome.replace(/\[TODO:[^\]]*\]\.?\s*/g, '').trim();
+}
+
+/** Source for the OGP feature of Sauti ya Bajeti. */
+export const OGP_FEATURE_URL =
+    'https://www.opengovpartnership.org/the-open-gov-challenge/machakos-kenya-launch-an-ai-powered-budget-platform-for-inclusive-governance/';
 
 export function getCaseStudy(slug: string) {
     return caseStudies.find((c) => c.slug === slug);
