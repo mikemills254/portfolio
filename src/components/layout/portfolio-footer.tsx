@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { SignalStripe } from '../ui/eyebrow';
 import { personalProfile } from '../../data/personal-profile';
@@ -35,14 +34,10 @@ export function PortfolioFooter() {
                         <a href={`mailto:${personalProfile.socials.email}`} className={linkClass}>
                             {personalProfile.socials.email}
                         </a>
-                        <Link to="/" className={linkClass}>
-                            Mills studio
-                            <ArrowUpRight className="h-3 w-3" />
-                        </Link>
                     </div>
                 </div>
 
-                <p className="mt-8 border-t border-border/60 pt-6 font-mono text-[11px] text-muted-foreground">
+                <p className="mt-8 border-t border-border/60 pt-6 font-mono text-[11px] text-muted-foreground" suppressHydrationWarning>
                     &copy; {new Date().getFullYear()} {personalProfile.name}
                 </p>
             </div>

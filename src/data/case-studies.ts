@@ -26,7 +26,7 @@ export const caseStudies: CaseStudy[] = [
         category: 'Civic AI & Public Finance · PWA',
         title: 'Sauti ya Bajeti: AI Budget Engine & PWA',
         summary:
-            'Engineered the conversational AI query engine and offline-capable Progressive Web App for the Institute of Public Finance, translating complex Kenyan national and county budget allocations into grounded, plain-language answers. Recognized by the Open Government Partnership (OGP) for inclusive civic governance.',
+            'Engineered the conversational AI query engine and offline-capable Progressive Web App for the Institute of Public Finance, translating complex Kenyan national and county budget allocations into grounded, plain-language answers. Featured by the Open Government Partnership (OGP) for inclusive civic governance.',
         role: 'AI & Full-Stack Systems Engineer — engineered the grounded query engine, context-boundary guardrails, and offline React PWA.',
         problem:
             'County and national budget publications in Kenya span hundreds of pages of technical line items and legal frameworks. Citizens, journalists, and civic advocates had no rapid, accessible way to query allocations or verify spending priorities without deep financial expertise.',
@@ -55,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
             },
         ],
         outcome:
-            'Expanded civic budget access across Machakos County and nationwide. Recognized by the Open Government Partnership (OGP) as an exemplary AI-powered civic platform and cited by CIPESA. Formed the foundation for our reusable civic RAG pipeline.',
+            'Expanded civic budget access across Machakos County and nationwide. Featured by the Open Government Partnership (OGP) in its Open Gov Challenge as an AI-powered civic platform and cited by CIPESA. Formed the foundation for our reusable civic RAG pipeline.',
         stack: ['Node.js', 'TypeScript', 'React', 'LangChain', 'OpenAI / GPT-4', 'PWA'],
         diagram: [
             ['Gazetted Budget PDFs'],
@@ -236,6 +236,10 @@ export const caseStudies: CaseStudy[] = [
 export function publicOutcome(caseStudy: Pick<CaseStudy, 'outcome'>): string {
     return caseStudy.outcome.replace(/\[TODO:[^\]]*\]\.?\s*/g, '').trim();
 }
+
+/** Source for the OGP feature of Sauti ya Bajeti. */
+export const OGP_FEATURE_URL =
+    'https://www.opengovpartnership.org/the-open-gov-challenge/machakos-kenya-launch-an-ai-powered-budget-platform-for-inclusive-governance/';
 
 export function getCaseStudy(slug: string) {
     return caseStudies.find((c) => c.slug === slug);

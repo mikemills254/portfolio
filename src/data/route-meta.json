@@ -1,10 +1,11 @@
 {
     "/portfolio": {
         "title": "Michael Mills Ngaira | AI Engineer & Full-Stack Developer",
-        "description": "AI engineer and full-stack developer in Nairobi, Kenya, open to AI, RAG, backend and full-stack roles. LLM and RAG systems, APIs, web platforms and React Native apps.",
+        "description": "AI engineer and full-stack developer in Nairobi, Kenya, and published co-author at IEEE AFRICON 2025. Open to AI, RAG, backend and full-stack roles.",
         "canonical": "https://mills.co.ke/portfolio",
         "type": "profile",
-        "robots": "noindex, nofollow"
+        "robots": "noindex, nofollow",
+        "image": "https://mills.co.ke/og-portfolio.png"
     },
     "/about": {
         "title": "About Mills | AI & RAG Systems Studio in Nairobi, Kenya",

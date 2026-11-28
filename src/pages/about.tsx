@@ -18,7 +18,7 @@ const STATS = [
     { value: FOUNDED, label: 'Founded in Nairobi, Kenya' },
     { value: String(caseStudies.length), label: 'Production systems shipped' },
     { value: '~50%', label: 'Faster builds with our reusable RAG pipeline' },
-    { value: 'OGP', label: 'Recognized civic AI platform, Sauti ya Bajeti' },
+    { value: 'OGP', label: 'Sauti ya Bajeti, featured by the Open Government Partnership' },
 ];
 
 const PRINCIPLES = [
@@ -158,7 +158,7 @@ export default function About() {
                                     We started Mills to close that gap. Our flagship build, Sauti ya Bajeti,
                                     turned hundreds of pages of Kenyan county and national budget documents into
                                     plain-language answers that citizens, journalists and advocates can check
-                                    against the source. It was recognized by the Open Government Partnership.
+                                    against the source. The Open Government Partnership featured it in its Open Gov Challenge.
                                 </p>
                                 <p>
                                     The retrieval pipeline behind it became a reusable foundation that made later

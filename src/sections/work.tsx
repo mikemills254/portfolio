@@ -51,7 +51,7 @@ export default function Work() {
                         </div>
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 font-mono text-xs text-muted-foreground">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            OGP Recognized &bull; Production System
+                            OGP Featured &bull; Production System
                         </span>
                     </div>
 

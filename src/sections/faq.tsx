@@ -63,8 +63,8 @@ const KNOWLEDGE_BASE: KnowledgeChunk[] = [
     {
         keywords: ['sauti', 'bajeti', 'machakos', 'budget', 'pwa', 'whatsapp', 'ogp', 'civic'],
         answer:
-            'Sauti ya Bajeti ("Voice of the Budget") started as a plain-language WhatsApp chatbot for the Institute of Public Finance and Machakos County. As adoption grew, I rebuilt it into an installable, offline-capable Progressive Web App (PWA) with sector-by-sector budget dashboards and participatory surveys. It was recognized by the Open Government Partnership (OGP) for inclusive governance and cited by CIPESA.',
-        source: 'Case Study: Sauti ya Bajeti (OGP Recognized)',
+            'Sauti ya Bajeti ("Voice of the Budget") started as a plain-language WhatsApp chatbot for the Institute of Public Finance and Machakos County. As adoption grew, I rebuilt it into an installable, offline-capable Progressive Web App (PWA) with sector-by-sector budget dashboards and participatory surveys. It was featured by the Open Government Partnership (OGP) for inclusive governance and cited by CIPESA.',
+        source: 'Case Study: Sauti ya Bajeti (OGP Featured)',
         tags: ['Vector Search', 'PWA', 'Offline Architecture'],
     },
     {

@@ -10,6 +10,8 @@ import {
     GraduationCap,
     Mail,
     MapPin,
+    Quote,
+    ScrollText,
     Sparkles,
 } from 'lucide-react';
 import { Seo } from '../components/seo';
@@ -17,7 +19,7 @@ import { routeMeta } from '../lib/route-meta';
 import { PortfolioLayout } from '../components/layout/portfolio-layout';
 import { Eyebrow } from '../components/ui/eyebrow';
 import { personalProfile } from '../data/personal-profile';
-import { caseStudies, publicOutcome } from '../data/case-studies';
+import { caseStudies, OGP_FEATURE_URL, publicOutcome } from '../data/case-studies';
 
 // Case studies shown on the portfolio. ProofPoint stays on the studio site only.
 const PORTFOLIO_EXCLUDE = new Set(['proofpoint']);
@@ -46,11 +48,13 @@ function LinkedinIcon({ className }: { className?: string }) {
 }
 
 // Highlights: every figure comes from the case studies, products or profile.
+const paper = personalProfile.publications[0];
+
 const HIGHLIGHTS = [
-    { value: 'OGP', label: 'Recognized civic AI platform, Sauti ya Bajeti' },
+    ...(paper ? [{ value: 'IEEE', label: `Published co-author, ${paper.venue} ${paper.year}` }] : []),
+    { value: 'OGP', label: 'Sauti ya Bajeti, featured by the Open Government Partnership' },
     { value: String(portfolioProjects.length), label: 'Production systems shipped' },
     { value: String(products.length), label: `Products built and run: ${products.map((p) => p.name).join(' & ')}` },
-    { value: '~50%', label: 'Faster builds from a reusable RAG pipeline' },
 ];
 
 // Project filters by kind of work (tech tags overlap too much to be useful with this many projects)
@@ -106,7 +110,7 @@ export default function Portfolio() {
             <PortfolioLayout>
                 {/* ------------------------------------------------------------ Overview */}
                 <section id="overview" className="scroll-mt-28 border-b border-border pt-32 pb-20 md:pt-40 md:pb-24">
-                    <div className="mx-auto max-w-6xl px-6">
+                    <div className="mx-auto max-w-7xl px-6">
                         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
                             <div className="max-w-3xl">
                                 <span className="inline-flex items-center gap-2 rounded-full bg-lime px-3.5 py-1.5 font-mono text-xs text-primary">
@@ -281,6 +285,106 @@ export default function Portfolio() {
                     </div>
                 </section>
 
+                {/* ------------------------------------------------------------ Research */}
+                {paper && (
+                    <section id="research" className="scroll-mt-28 border-b border-border bg-lime/15 py-24 md:py-28">
+                        <div className="mx-auto max-w-6xl px-6">
+                            <Eyebrow tone="lime">Research</Eyebrow>
+                            <h2 className="mt-6 text-balance font-display text-3xl font-bold tracking-[-0.03em] md:text-5xl">
+                                Published at <span className={`marker ${TONES.lime.marker}`}>{paper.venue}.</span>
+                            </h2>
+
+                            <article className="mt-12 grid overflow-hidden rounded-[2rem] border border-border bg-card lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                                {/* Paper identity */}
+                                <div className="relative flex flex-col justify-between gap-8 overflow-hidden bg-primary p-8 text-primary-foreground md:p-10">
+                                    <ScrollText
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute -bottom-10 -right-10 h-56 w-56 text-primary-foreground/10"
+                                    />
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="rounded-full bg-lime px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-primary">
+                                            {paper.venue} {paper.year}
+                                        </span>
+                                        <span className="rounded-full border border-primary-foreground/25 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-primary-foreground/80">
+                                            {paper.type}
+                                        </span>
+                                    </div>
+                                    <div className="relative">
+                                        <h3 className="text-balance font-display text-2xl font-extrabold leading-tight tracking-[-0.02em] md:text-3xl">
+                                            {paper.title}
+                                        </h3>
+                                        <p className="mt-4 text-sm leading-relaxed text-primary-foreground/80">{paper.role}</p>
+                                    </div>
+                                    <div className="relative flex flex-col gap-4">
+                                        <a
+                                            href={paper.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="lift inline-flex w-fit items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-primary [--lift-glow:var(--lime)]"
+                                        >
+                                            Read on IEEE Xplore
+                                            <ArrowUpRight className="h-4 w-4" />
+                                        </a>
+                                        <p className="font-mono text-[11px] text-primary-foreground/60">DOI {paper.doi}</p>
+                                    </div>
+                                </div>
+
+                                {/* What it found */}
+                                <div className="flex flex-col gap-8 p-8 md:p-10">
+                                    <div className="grid gap-6 md:grid-cols-2">
+                                        <div>
+                                            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">The study</p>
+                                            <p className="mt-2 text-sm leading-relaxed text-foreground/90">{paper.summary}</p>
+                                            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{paper.study}</p>
+                                        </div>
+                                        <div>
+                                            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">How the system works</p>
+                                            <p className="mt-2 text-sm leading-relaxed text-foreground/90">{paper.howItWorks}</p>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">What it found</p>
+                                        <ul className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
+                                            {paper.findings.map((finding, i) => {
+                                                const tone = toneAt(i, 3);
+                                                return (
+                                                    <li key={finding.label} className={`flex flex-col gap-2 rounded-2xl p-4 ${tone.fill}`}>
+                                                        <span className="font-display text-3xl font-extrabold tracking-[-0.04em] tabular-nums">{finding.value}</span>
+                                                        <span className={`text-xs leading-snug ${tone.fillMuted}`}>{finding.label}</span>
+                                                    </li>
+                                                );
+                                            })}
+                                        </ul>
+                                    </div>
+
+                                    <figure className="rounded-2xl border-l-4 border-lime-deep bg-lime/20 p-5">
+                                        <Quote aria-hidden="true" className="h-5 w-5 text-lime-deep" />
+                                        <blockquote className="mt-2 font-display text-lg font-bold leading-snug">
+                                            &ldquo;{paper.quote.text}&rdquo;
+                                        </blockquote>
+                                        <figcaption className="mt-2 font-mono text-xs text-muted-foreground">{paper.quote.source}</figcaption>
+                                    </figure>
+
+                                    <p className="border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
+                                        <span className="font-mono uppercase tracking-wider">Authors: </span>
+                                        {paper.authors.map((author, i) => (
+                                            <span key={author}>
+                                                {author === paper.authorAs ? (
+                                                    <strong className="font-semibold text-foreground">{author}</strong>
+                                                ) : (
+                                                    author
+                                                )}
+                                                {i < paper.authors.length - 1 ? ', ' : ''}
+                                            </span>
+                                        ))}
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                )}
+
                 {/* ------------------------------------------------------------ Products */}
                 <section id="products" className="scroll-mt-28 border-b border-border bg-ultramarine/5 py-24 md:py-28">
                     <div className="mx-auto max-w-6xl px-6">
@@ -392,10 +496,17 @@ export default function Portfolio() {
                                                 {project.category}
                                             </span>
                                             {project.slug === 'sauti-ya-bajeti' && (
-                                                <span className="inline-flex items-center gap-1 rounded-full bg-lime px-2.5 py-0.5 font-mono text-[10px] text-primary">
+                                                <a
+                                                    href={OGP_FEATURE_URL}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    title="See the Open Government Partnership feature"
+                                                    className="inline-flex items-center gap-1 rounded-full bg-lime px-2.5 py-0.5 font-mono text-[10px] text-primary transition-transform hover:-translate-y-0.5"
+                                                >
                                                     <Sparkles className="h-3 w-3" />
-                                                    OGP Recognized
-                                                </span>
+                                                    OGP Featured
+                                                    <ArrowUpRight className="h-3 w-3" />
+                                                </a>
                                             )}
                                         </div>
 

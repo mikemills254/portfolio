@@ -18,6 +18,24 @@ export interface EarlierRole {
     description: string;
 }
 
+export interface Publication {
+    title: string;
+    venue: string;
+    year: string;
+    type: string;
+    doi: string;
+    url: string;
+    authors: string[];
+    /** How the profile owner's name appears in the author list */
+    authorAs: string;
+    role: string;
+    summary: string;
+    howItWorks: string;
+    study: string;
+    findings: { value: string; label: string }[];
+    quote: { text: string; source: string };
+}
+
 export interface EducationItem {
     period: string;
     degree: string;
@@ -45,6 +63,7 @@ export interface PersonalProfile {
     education: EducationItem[];
     experience: ExperienceItem[];
     earlierExperience: EarlierRole[];
+    publications: Publication[];
 }
 
 export const personalProfile: PersonalProfile = {
@@ -156,6 +175,43 @@ export const personalProfile: PersonalProfile = {
             role: 'Industrial Training',
             organization: 'Kenya Urban Roads Authority',
             description: 'Hardware maintenance, operating system installs, network setup and IT support for staff workstations.',
+        },
+    ],
+    // Figures are from the paper's summary table (Table I).
+    publications: [
+        {
+            title: 'AI and Wanjiku: Using AI to Bridge Budget Transparency and Civic Engagement in Kenya in Taita Taveta and Kwale Counties',
+            venue: 'IEEE AFRICON',
+            year: '2025',
+            type: 'Peer-reviewed conference paper',
+            doi: '10.1109/AFRICON66545.2025.11533790',
+            url: 'https://doi.org/10.1109/AFRICON66545.2025.11533790',
+            authors: [
+                'Candy Maingi',
+                'James Muraguri',
+                'Hillary Liech',
+                'Njeri Ngaruiya',
+                'Mike Ngaira',
+                'Daniel Ndirangu',
+                'Vincent Marsh',
+            ],
+            authorAs: 'Mike Ngaira',
+            role: 'Co-author, as a software developer on the ColMusk team behind Sauti ya Bajeti.',
+            summary:
+                'A field study of Sauti ya Bajeti ("Voice of the Budget"), an AI civic platform that turns Kenya’s long, technical budget documents into plain-language answers. The research shows it improved citizens’ budget understanding, built trust in public finance data and increased civic engagement.',
+            howItWorks:
+                'Budgets, audit reports and policies are cleaned and split into passages in English and Swahili, embedded and indexed in a vector database. Questions sent through WhatsApp or the web retrieve the most relevant passages, and a GPT model writes a grounded, plain-language answer from them.',
+            study: 'Workshops with 38 participants in Kwale and Taita Taveta counties, 10 in-depth interviews, and observation at a community baraza in Voi.',
+            findings: [
+                { value: '87%', label: 'found the budget information they needed' },
+                { value: '72%', label: 'trusted the AI’s answers' },
+                { value: '79%', label: 'used it to check or correct misinformation (Taita Taveta; 72% in Kwale)' },
+                { value: '70%+', label: 'said they would now attend public budget forums' },
+            ],
+            quote: {
+                text: 'I didn’t trust AI at first, but when it gave me the same hospital figures I found in the county budget PDF, I believed it.',
+                source: 'Study participant, Kwale County',
+            },
         },
     ],
 };

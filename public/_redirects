@@ -11,5 +11,5 @@
 /work/trackr             /#work  301
 /work/frontier-containers /#work  301
 
-# SPA fallback
-/*  /index.html  200
+# SPA fallback: prerendered pages are served as files; anything else gets the app shell
+/*  /app-shell.html  200

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ShieldCheck, Cpu, Smartphone } from 'lucide-react'
 import { ParticleSpiral } from '../components/ui/particle-spiral'
+import { usePrefersReducedMotion } from '../hooks/use-prefers-reduced-motion'
 import { BuildShowcase } from '../components/hero/build-showcase'
 import { SHOWCASE } from '../components/hero/showcase-data'
 
@@ -16,8 +17,8 @@ const SIGNAL = [
     },
     {
         title: 'Proven in production',
-        tag: 'OGP-RECOGNIZED',
-        description: "~50% faster builds via a reusable RAG pipeline, and OGP-recognized for Machakos County's AI-powered budget platform.",
+        tag: 'OGP-FEATURED',
+        description: "~50% faster builds via a reusable RAG pipeline, and featured by the Open Government Partnership for Machakos County's AI-powered budget platform.",
         card: 'bg-ultramarine text-white',
         muted: 'text-white/80',
         line: 'border-white/25',
@@ -57,9 +58,9 @@ export default function Hero() {
     // Which example the showcase (and the rotating headline word) is on.
     const [active, setActive] = useState(0)
     // No auto-rotation for visitors who prefer reduced motion.
-    const [autoplay, setAutoplay] = useState(
-        () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    )
+    const reducedMotion = usePrefersReducedMotion()
+    const [stopped, setStopped] = useState(false)
+    const autoplay = !reducedMotion && !stopped
     const [hovered, setHovered] = useState(false)
     const [inView, setInView] = useState(true)
     const showcaseRef = useRef<HTMLDivElement>(null)
@@ -73,7 +74,7 @@ export default function Hero() {
     }, [])
 
     const select = (i: number) => {
-        setAutoplay(false)
+        setStopped(true)
         setActive(i)
     }
 

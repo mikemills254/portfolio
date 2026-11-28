@@ -3,6 +3,7 @@ import { ArrowRight, Check, CheckCircle2, Clock, FileCode, Layers, Search } from
 import { Link } from 'react-router-dom';
 import { Eyebrow } from '../components/ui/eyebrow';
 import { TONES, toneAt } from '../lib/palette';
+import { usePrefersReducedMotion } from '../hooks/use-prefers-reduced-motion';
 
 // Timelines come from existing site copy (contact page: feasibility within 48h;
 // services FAQ: PoC in 2–4 weeks). Update here if those change.
@@ -70,9 +71,9 @@ const STEP_MS = 6500;
 export function ProcessSection() {
     const [active, setActive] = useState(0);
     // No auto-advance for visitors who prefer reduced motion.
-    const [autoplay, setAutoplay] = useState(
-        () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    );
+    const reducedMotion = usePrefersReducedMotion();
+    const [stopped, setStopped] = useState(false);
+    const autoplay = !reducedMotion && !stopped;
     const [hovered, setHovered] = useState(false);
     const [inView, setInView] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
@@ -92,7 +93,7 @@ export function ProcessSection() {
     const running = autoplay && inView && !hovered;
 
     const select = (i: number, focus = false) => {
-        setAutoplay(false);
+        setStopped(true);
         setActive(i);
         if (focus) tabRefs.current[i]?.focus();
     };

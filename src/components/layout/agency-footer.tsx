@@ -99,7 +99,8 @@ export function AgencyFooter() {
                 </div>
 
                 <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-xs text-muted-foreground sm:flex-row">
-                    <p className="font-mono">
+                    {/* Year is baked in at build time; let the browser update it without a hydration error */}
+                    <p className="font-mono" suppressHydrationWarning>
                         &copy; {new Date().getFullYear()} Mills. All rights reserved. Nairobi, Kenya.
                     </p>
 
@@ -108,14 +109,6 @@ export function AgencyFooter() {
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             <span>Accepting client projects</span>
                         </div>
-                        {/* Allowed unobtrusive founder link */}
-                        <Link
-                            to="/portfolio"
-                            className="font-mono text-muted-foreground/70 transition-colors hover:text-foreground hover:underline"
-                            title="Founder engineering profile"
-                        >
-                            Meet the founder &rarr;
-                        </Link>
                     </div>
                 </div>
             </div>
