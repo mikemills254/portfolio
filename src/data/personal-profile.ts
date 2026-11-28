@@ -72,7 +72,7 @@ export const personalProfile: PersonalProfile = {
     location: 'Nairobi, Kenya',
     summary:
         'AI and full-stack software engineer who designs and delivers secure, scalable software across backend, frontend, cloud and AI. I build LLM-powered products, Retrieval-Augmented Generation (RAG) systems and AI tools for enterprises with Node.js, TypeScript, Python and SQL databases, and ship them to production on AWS and Azure.',
-    cvPath: '/cv-michael-mills.pdf',
+    cvPath: '/Michael Mills Ngaira.pdf',
     socials: {
         github: 'https://github.com/mikemills254',
         linkedin: 'https://www.linkedin.com/in/mills-mike/',
